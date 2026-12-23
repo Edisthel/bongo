@@ -1,13 +1,8 @@
 "use client"
 // components/Galerie.js
 import Image from 'next/image';
-import { useState } from 'react';
-import {
-  Users, // Icône pour l'engagement communautaire
-  Leaf,  // Icône pour la protection de la biodiversité
-  Zap,   // Icône pour l'innovation
-  X,     // Icône pour fermer le modal
-} from 'lucide-react'; // Nous utiliserons Lucide pour les icônes.
+import { useEffect, useState } from 'react';
+import { X } from 'lucide-react'; // Icône pour fermer le modal
 
 const primaryColor = 'text-yellow-700'; // Vert foncé pour le texte important
 
@@ -20,19 +15,27 @@ interface Gallery{
 }
 
 export default function Galerie({message, galleryItems}: {message: string, galleryItems: Gallery[]}) {
-  const [selectedImage, setSelectedImage] = useState(null);
-  
-    // Fonction pour ouvrir le modal avec une image
-    function openModal(imageUrl:any){
-      setSelectedImage(imageUrl);
-      document.body.style.overflow = 'hidden'; // Empêche le défilement du corps
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  // Bloque le défilement de la page tant que le modal est ouvert
+  useEffect(() => {
+    if (!selectedImage) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
     };
-  
-    // Fonction pour fermer le modal
-    const closeModal = () => {
-      setSelectedImage(null);
-      document.body.style.overflow = 'unset';
-    };
+  }, [selectedImage]);
+
+  // Fonction pour ouvrir le modal avec une image
+  function openModal(imageUrl: string) {
+    setSelectedImage(imageUrl);
+  }
+
+  // Fonction pour fermer le modal
+  const closeModal = () => {
+    setSelectedImage(null);
+  };
   return (
     <div className="gallery-container">
       {/* Section Titre et Texte Principal */}
@@ -102,11 +105,9 @@ export default function Galerie({message, galleryItems}: {message: string, galle
               <Image
                 src={selectedImage}
                 alt="Image agrandie de l'équipe"
-                layout="responsive"
-                width={800} // Définir une taille de base
+                width={800}
                 height={600}
-                objectFit="contain" // S'assurer que toute l'image est visible
-                className="rounded-lg shadow-2xl"
+                className="w-full h-auto object-contain rounded-lg shadow-2xl"
               />
             </div>
           </div>

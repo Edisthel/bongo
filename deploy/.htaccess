@@ -1,0 +1,23 @@
+# Site Next.js (export statique) - bongolavamaitso.mg
+# Ce fichier est la source de vérité : deploy.sh le copie dans public_html/.htaccess
+Options -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  # Assets compilés par Next.js (noms hachés) : cache longue durée
+  SetEnvIf Request_URI "^/_next/static/" NEXT_STATIC_ASSET
+  Header set Cache-Control "public, max-age=31536000, immutable" env=NEXT_STATIC_ASSET
+
+  # HTML / JSON / TXT : toujours revalider pour que chaque déploiement soit visible immédiatement
+  <FilesMatch "\.(html|json|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>

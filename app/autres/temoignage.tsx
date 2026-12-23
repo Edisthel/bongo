@@ -1,7 +1,7 @@
 // components/TestimonialSection.js
 
 // Pour l'exemple, nous allons simuler un composant Star Rating
-const StarRating = ({ rating }) => {
+const StarRating = ({ rating }: { rating: number }) => {
   const stars = [];
   for (let i = 0; i < 5; i++) {
     stars.push(

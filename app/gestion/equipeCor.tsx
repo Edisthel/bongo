@@ -1,4 +1,6 @@
 // components/TeamCorridor.tsx
+import Image from "next/image";
+
 type TeamMember = {
   name: string;
   role: string;
@@ -12,7 +14,7 @@ const team: TeamMember[] = [
     name: "Rasoanaivo Tahina",
     role: "Coordinateur de corridor",
     organization: "Projet Corridor Forestier",
-    photoUrl: "img/1.jpg",
+    photoUrl: "/img/1.jpg",
     description:
       "Supervise la mise en œuvre du plan de gestion, la coordination avec les partenaires et le suivi des indicateurs de conservation.",
   },
@@ -20,7 +22,7 @@ const team: TeamMember[] = [
     name: "Rabenandrasana Lova",
     role: "Responsable suivi écologique",
     organization: "Unité de conservation",
-    photoUrl: "img/2.jpg",
+    photoUrl: "/img/2.jpg",
     description:
       "Assure le suivi de la biodiversité, la collecte des données de terrain et l’analyse des pressions sur les habitats.",
   },
@@ -28,7 +30,7 @@ const team: TeamMember[] = [
     name: "Raharinirina Fara",
     role: "Spécialiste développement communautaire",
     organization: "ONG partenaire",
-    photoUrl: "img/3.jpg",
+    photoUrl: "/img/3.jpg",
     description:
       "Accompagne les communautés riveraines dans la mise en place d’activités durables et de transferts de gestion.",
   },
@@ -36,7 +38,7 @@ const team: TeamMember[] = [
     name: "Raharinirina Fara 3",
     role: "Spécialiste développement communautaire",
     organization: "ONG partenaire",
-    photoUrl: "img/3.jpg",
+    photoUrl: "/img/3.jpg",
     description:
       "Accompagne les communautés riveraines dans la mise en place d’activités durables et de transferts de gestion.",
   },
@@ -44,7 +46,7 @@ const team: TeamMember[] = [
     name: "Andrianina Tojo",
     role: "Chargé de restauration forestière",
     organization: "Projet Corridor Forestier",
-    photoUrl: "img/bio1.png",
+    photoUrl: "/img/bio1.png",
     description:
       "Pilote les actions de reboisement, d’agroforesterie et de restauration des zones dégradées dans le corridor.",
   },
@@ -71,9 +73,11 @@ export default function TeamCorridor() {
               className="flex flex-col rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
             >
               {member.photoUrl && (
-                <img
+                <Image
                   src={member.photoUrl}
                   alt={member.name}
+                  width={80}
+                  height={80}
                   className="mb-4 h-20 w-20 self-center rounded-full object-cover"
                 />
               )}

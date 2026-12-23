@@ -8,12 +8,6 @@ import Image from "next/image";
 import  Link  from "next/link";
 
 const images = ["/img/1.jpg", "/img/2.jpg", "/img/3.jpg"]; // remplace par tes vraies images
-const links = [
-    {id: "accueil", label: "Accueil"},
-    {id: "cfb", label: "CFB"},
-    {id: "gestion", label: "Gestion Corridor"},
-    {id: "autres", label: "Autres Activités"}
-  ]
 
 export default function HeroSection2() {
   const [current, setCurrent] = useState(0);

@@ -16,7 +16,6 @@ const MissionSection = () => {
             alt="Paysage ou travail de l'Association Bongolavamaitso"
             width={600}
             height={450}
-            layout="responsive"
             className="missionImage"
           />
           <Image 
@@ -24,7 +23,6 @@ const MissionSection = () => {
             alt="Paysage ou travail de l'Association Bongolavamaitso"
             width={600}
             height={450}
-            layout="responsive"
             className="missionImage"
           />
         </div>

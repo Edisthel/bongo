@@ -21,16 +21,16 @@ export default function CorridorForestierPage() {
           </div>
           <ul className="flex gap-6 text-sm md:text-base">
             <li>
-              <Link href="../" >Accueil</Link>
+              <Link href="/" >Accueil</Link>
             </li>
             <li>
-              <Link href="../cfb" >CFB</Link>
+              <Link href="/cfb" >CFB</Link>
             </li>
             <li className="bg-white text-black px-1 py-1 rounded-md">
               <Link href="#" >Gestion Corridor</Link>
             </li>
             <li>
-              <Link href="../autres" >Autres Activités</Link>
+              <Link href="/autres" >Autres Activités</Link>
             </li>
           </ul>
         </nav>

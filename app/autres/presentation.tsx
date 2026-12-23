@@ -6,7 +6,6 @@ import {
   Gamepad2, // Pour l'interactif
   Layers,   // Pour les niveaux (vulgarisé/avancé)
   PlayCircle, // Pour les médias (vidéo/quiz)
-  CheckCircle2 
 } from "lucide-react";
 import  Link  from "next/link";
 
@@ -58,13 +57,13 @@ export default function FeaturesSection() {
           </div>
           <ul className="flex gap-6 text-sm md:text-base">
             <li>
-              <Link href="../" >Accueil</Link>
+              <Link href="/" >Accueil</Link>
             </li>
             <li>
-              <Link href="../cfb" >CFB</Link>
+              <Link href="/cfb" >CFB</Link>
             </li>
             <li>
-              <Link href="../gestion" >Gestion Corridor</Link>
+              <Link href="/gestion" >Gestion Corridor</Link>
             </li>
             <li className="bg-white text-black px-1 py-1 rounded-md" >
               <Link href="#" >Autres Activités</Link>

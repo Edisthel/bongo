@@ -6,7 +6,6 @@ import {
   Gamepad2, // Pour l'interactif
   Layers,   // Pour les niveaux (vulgarisé/avancé)
   PlayCircle, // Pour les médias (vidéo/quiz)
-  CheckCircle2 
 } from "lucide-react";
 
 const features = [

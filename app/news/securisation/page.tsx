@@ -1,6 +1,5 @@
 // components/MissionSection.js
 import React from 'react';
-import Link from "next/link";
 import Image from 'next/image'; // Utiliser le composant Image de Next.js
 import '../../styles/hero.css';
 
@@ -17,7 +16,6 @@ export default function securisationPage(){
             alt="Paysage ou travail de l'Association Bongolavamaitso"
             width={600}
             height={450}
-            layout="responsive"
             className="missionImage"
           />
           <Image 
@@ -25,7 +23,6 @@ export default function securisationPage(){
             alt="Paysage ou travail de l'Association Bongolavamaitso"
             width={600}
             height={450}
-            layout="responsive"
             className="missionImage"
           />
         </div>

@@ -1,7 +1,7 @@
 "use client"
 // components/TeamResponsibilities.js
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { galleryItems } from "./imgaesEquipe";
 
@@ -28,18 +28,26 @@ const responsibilities = [
 
 const TeamResponsibilities = () => {
   // État pour gérer l'image agrandie (modal)
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  // Bloque le défilement de la page tant que le modal est ouvert
+  useEffect(() => {
+    if (!selectedImage) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedImage]);
 
   // Fonction pour ouvrir le modal avec une image
-  const openModal = (imageUrl) => {
+  const openModal = (imageUrl: string) => {
     setSelectedImage(imageUrl);
-    document.body.style.overflow = 'hidden'; // Empêche le défilement du corps
   };
 
   // Fonction pour fermer le modal
   const closeModal = () => {
     setSelectedImage(null);
-    document.body.style.overflow = 'unset';
   };
 
   // Les couleurs sont définies pour un thème vert et blanc
@@ -64,10 +72,10 @@ const TeamResponsibilities = () => {
               <Image
                 src={member.imageUrl}
                 alt={`Photo de ${member.name}`}
-                layout="fill"
-                objectFit="cover"
-                className="rounded-full"
-                priority={true} // Pour les images visibles au chargement
+                fill
+                sizes="(max-width: 640px) 96px, 128px"
+                className="object-cover rounded-full"
+                priority
               />
             </div>
           ))}
@@ -150,11 +158,9 @@ const TeamResponsibilities = () => {
               <Image
                 src={selectedImage}
                 alt="Image agrandie de l'équipe"
-                layout="responsive"
-                width={800} // Définir une taille de base
+                width={800}
                 height={600}
-                objectFit="contain" // S'assurer que toute l'image est visible
-                className="rounded-lg shadow-2xl"
+                className="w-full h-auto object-contain rounded-lg shadow-2xl"
               />
             </div>
           </div>
