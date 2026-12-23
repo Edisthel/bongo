@@ -204,7 +204,7 @@ export default function GestionPage() {
           </div>
         </div>
       </section>
-
+{/*
       <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Équipe</p>
@@ -279,6 +279,7 @@ export default function GestionPage() {
           </div>
         </div>
       </section>
+      ... */}sss
 
       <Cta />
     </>

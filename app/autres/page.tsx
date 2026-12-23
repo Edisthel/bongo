@@ -80,7 +80,7 @@ export default function AutresPage() {
         image="/img/about-5.webp"
         imageAlt="Communauté locale lors d'une activité de Bongolava Maitso"
       />
-
+      {/* 
       <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Nos activités</p>
@@ -164,6 +164,8 @@ export default function AutresPage() {
           </div>
         </div>
       </section>
+
+      ... */}
 
       <Cta />
     </>
