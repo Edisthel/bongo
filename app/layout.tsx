@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Poppins } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { CONTACT_EMAIL, CONTACT_PHONE, SITE_NAME, SITE_URL } from "./content";
 
-const bricolage = Bricolage_Grotesque({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  weight: ["500", "600", "700"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -119,7 +120,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${bricolage.variable} ${poppins.variable}`}>
+    <html lang="fr" className={`${playfair.variable} ${poppins.variable}`}>
       <body>
         <a
           href="#contenu"
