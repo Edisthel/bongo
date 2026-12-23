@@ -1,16 +1,34 @@
 # Site Next.js (export statique) - bongolavamaitso.mg
 # Ce fichier est la source de vérité : deploy.sh le copie dans public_html/.htaccess
-Options -MultiViews
+Options -MultiViews -Indexes
 DirectoryIndex index.html
+AddDefaultCharset UTF-8
 ErrorDocument 404 /404.html
 
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+</IfModule>
+
 <IfModule mod_headers.c>
+  # Sécurité de base
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
   # Assets compilés par Next.js (noms hachés) : cache longue durée
   SetEnvIf Request_URI "^/_next/static/" NEXT_STATIC_ASSET
   Header set Cache-Control "public, max-age=31536000, immutable" env=NEXT_STATIC_ASSET
 
+  # Images optimisées (WebP/JPEG) : cache 1 mois
+  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
   # HTML / JSON / TXT : toujours revalider pour que chaque déploiement soit visible immédiatement
-  <FilesMatch "\.(html|json|txt)$">
+  <FilesMatch "\.(html|json|txt|xml)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
@@ -18,6 +36,20 @@ ErrorDocument 404 /404.html
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json image/svg+xml
 </IfModule>

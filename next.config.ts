@@ -5,9 +5,11 @@ const nextConfig: NextConfig = {
   output: "export",
   // Génère des dossiers avec index.html (/cfb/, /news/, ...) compatibles Apache
   trailingSlash: true,
+  // Les images de public/img sont déjà converties en WebP optimisés (voir scripts/optimize-images.py)
   images: {
     unoptimized: true,
   },
+  poweredByHeader: false,
   // L'hébergement (CloudLinux LVE) limite le nombre de threads : on limite les workers
   experimental: {
     cpus: 1,

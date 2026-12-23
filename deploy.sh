@@ -201,7 +201,7 @@ verify_live() {
   [ "$(echo "$remote_version" | tr -d ' \n')" = "$(echo "$local_version" | tr -d ' \n')" ] \
     || { log "Version en ligne différente: $remote_version"; return 1; }
 
-  for path in "/" "/gestion/" "/cfb/" "/autres/" "/news/" "/img/fond.jpg"; do
+  for path in "/" "/gestion/" "/cfb/" "/autres/" "/news/" "/contact/" "/sitemap.xml" "/robots.txt" "/img/1.webp"; do
     status="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://$DOMAIN$path")" \
       || return 1
     [ "$status" = "200" ] || { log "HTTP $status sur $path"; return 1; }

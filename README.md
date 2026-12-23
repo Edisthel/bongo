@@ -2,6 +2,30 @@
 
 Site officiel de **Bongolava Maitso**, publié sur [bongolavamaitso.mg](https://bongolavamaitso.mg/) (et `www.bongolavamaitso.mg`).
 
+## Design et contenu
+
+Le site reprend le langage visuel du template tour operator « Sandline Journeys » :
+
+- **Hero éditorial** : grand titre display (Bricolage Grotesque) traversé par la photo de la forêt, palette sable / encre / terre cuite.
+- **Trouver un projet** (`/news/`) : filtre par thème et recherche par mot-clé.
+- **Le corridor en saisons** (accueil) : trois secteurs et un calendrier mensuel des meilleures périodes.
+- **Agir avec nous en 3 étapes** (`/contact/`) : formulaire qui prépare un e-mail (`mailto:`), sans serveur.
+- **Galerie** avec visionneuse accessible (clavier : Échap, flèches).
+- **SEO** : métadonnées par page, Open Graph / Twitter, `sitemap.xml`, `robots.txt`, manifest, données structurées JSON-LD (NGO, ItemList), 404 personnalisée.
+- **Accessibilité** : lien d'évitement, contrastes, `aria-*`, focus visible, animations `prefers-reduced-motion`.
+
+## Performance
+
+- **Zéro bibliothèque d'animation** : framer-motion a été retiré, les animations d'apparition utilisent le CSS scroll-driven.
+- **Images WebP optimisées** dans `public/img/` (≈ 2,3 Mo au total, contre ≈ 125 Mo pour les originaux). Pour régénérer après ajout d'images :
+
+  ```bash
+  python scripts/optimize-images.py   # nécessite Pillow
+  ```
+
+  Le script crée les `.webp` et `public/og.jpg` (1200×630) ; supprimez ensuite les originaux.
+- Composants serveur par défaut ; le JavaScript client est limité à la navigation mobile, la galerie, le filtre de projets et le formulaire de contact.
+
 ## Architecture de production
 
 Le site est compilé en **export statique** (`output: "export"`, `trailingSlash: true`, `images: { unoptimized: true }` dans `next.config.ts`).
@@ -9,7 +33,7 @@ Le site est compilé en **export statique** (`output: "export"`, `trailingSlash:
 - L'hébergement est un mutualisé cPanel/DirectAdmin + Apache (pas de serveur Node/Passenger).
 - Apache sert directement le dossier `~/public_html` (lien symbolique vers `~/domains/bongolavamaitso.mg/public_html`).
 - Il n'y a **aucun processus Node à démarrer ou redémarrer** : publier les fichiers de `out/` suffit à mettre le site à jour.
-- `deploy/.htaccess` est la source de vérité du `.htaccess` publié (rules Apache, `DirectoryIndex`, 404, cache des assets hachés et `no-cache` sur le HTML pour que chaque mise à jour soit immédiatement visible).
+- `deploy/.htaccess` est la source de vérité du `.htaccess` publié : règles Apache, `DirectoryIndex`, 404, cache des assets, compression (deflate/brotli), en-têtes de sécurité et types WebP.
 
 ## Déploiement
 
@@ -35,15 +59,11 @@ Tout est journalisé dans `~/deploy.log`.
 
 ### Mise à jour automatique à chaque push (cron)
 
-Pour que le serveur récupère automatiquement chaque commit poussé sur `origin/main` :
-
 ```bash
 crontab -e
 # Toutes les 5 minutes :
 */5 * * * * /home/bongola3/bongo/scripts/check-updates.sh >> /home/bongola3/deploy.log 2>&1
 ```
-
-`scripts/check-updates.sh` fait un simple `git fetch` et ne lance le build que si `origin/main` a avancé.
 
 ### Développement local
 

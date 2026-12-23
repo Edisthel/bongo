@@ -9,10 +9,10 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck",
+    "optimize:images": "python scripts/optimize-images.py",
     "deploy": "bash ./deploy.sh"
   },
   "dependencies": {
-    "framer-motion": "^12.26.1",
     "lucide-react": "^0.560.0",
     "next": "16.0.8",
     "react": "19.2.1",

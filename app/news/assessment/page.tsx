@@ -1,49 +1,41 @@
-// components/MissionSection.js
-import React from 'react';
-import Image from 'next/image'; // Utiliser le composant Image de Next.js
-import '../../styles/hero.css';
+import type { Metadata } from "next";
+import Article from "../../components/Article";
 
-export default function assessmentPage(){
+export const metadata: Metadata = {
+  title: "Recensement de la tortue « Biara » (Erymnochelys madagascariensis)",
+  description:
+    "Inventaire de la population d'Erymnochelys madagascariensis dans dix lacs de l'aire protégée du Corridor Forestier Bongolava, avec l'appui de Global Wildlife Conservation.",
+  alternates: { canonical: "/news/assessment/" },
+};
+
+export default function AssessmentPage() {
   return (
-    <section className="missionContainer">
-      <div className="contentWrapper">
-        
-        {/* Colonne Gauche : Image illustrative */}
-        <div className="imageColumn">
-          {/* Remplacez par une image appropriée de la nature ou d'une communauté */}
-          <Image 
-            src="/img/abou-11.png" 
-            alt="Paysage ou travail de l'Association Bongolavamaitso"
-            width={600}
-            height={450}
-            className="missionImage"
-          />
-          <Image 
-            src="/img/abou-11.png" 
-            alt="Paysage ou travail de l'Association Bongolavamaitso"
-            width={600}
-            height={450}
-            className="missionImage"
-          />
-        </div>
-
-        {/* Colonne Droite : Texte de la Mission */}
-        <div className="textColumn animate-reveal">
-          <h2 className="title">
-            Assessment of the population Erymnochelys madagascariensis in the lakes inside the protected area Corridor Forestier Bongolava
-          </h2>
-          <h3 className="subtitle">
-            Abstract
-          </h3>
-          <p className="leadText">
-           The protected area (PA) of the Corridor Forestier Bongolava is locate in the Northwestern part of Madagascar. The FBM team, the manager of this PA, supported by Global Wildlife Conservation invested in inventory activities on Erymnochelys madagascariensis known locally as “BIARA”.
-The objective is to justify its presence in this PA, and to see its distribution. In total, 10 lakes namely Lake Andrakanala, Ankorefo, Ambatonankoay, Ambalamangaoko, Antsafa, Andranomadio, Ankolompana, Matsaborimena, Matsaborifaly and Maroakata were the subject of these inventories. Among these lakes, only in Ankolompana, Maroakata, Ankorefo and Matsaborifaly Erymnochelys madagascariensis was present.
-          </p>
-          <p className="bodyText">
-However, the species is highly threatened due to consumption by the local community and disturbance of its habitat.
-          </p>
-        </div>
-      </div>
-    </section>
+    <Article
+      eyebrow="Projet · Biodiversité · 2020"
+      title="Assessment of the population Erymnochelys madagascariensis in the lakes inside the protected area Corridor Forestier Bongolava"
+      image="/img/bio2.webp"
+      imageAlt="Zone humide et lac du corridor forestier Bongolava"
+    >
+      <h2 className="font-display text-2xl font-semibold text-ink">Abstract</h2>
+      <p className="mt-4">
+        The protected area (PA) of the Corridor Forestier Bongolava is located in
+        the Northwestern part of Madagascar. The FBM team, the manager of this PA,
+        supported by Global Wildlife Conservation, invested in inventory
+        activities on <em>Erymnochelys madagascariensis</em>, known locally as
+        &ldquo;BIARA&rdquo;.
+      </p>
+      <p>
+        The objective is to justify its presence in this PA, and to see its
+        distribution. In total, 10 lakes — namely Lake Andrakanala, Ankorefo,
+        Ambatonankoay, Ambalamangaoko, Antsafa, Andranomadio, Ankolompana,
+        Matsaborimena, Matsaborifaly and Maroakata — were the subject of these
+        inventories. Among these lakes, <em>Erymnochelys madagascariensis</em> was
+        present only in Ankolompana, Maroakata, Ankorefo and Matsaborifaly.
+      </p>
+      <p>
+        However, the species is highly threatened due to consumption by the local
+        community and disturbance of its habitat.
+      </p>
+    </Article>
   );
 }
