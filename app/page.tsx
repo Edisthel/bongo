@@ -20,7 +20,7 @@ const actions: PanelItem[] = [
     title: "Gestion de l'aire protégée",
     description:
       "Mise en œuvre du plan de gestion, zonage et transferts de gestion avec les communautés riveraines.",
-    image: "/img/bio5.webp",
+    image: "/img/haz3.webp",
     href: "/gestion/",
     linkLabel: "Notre gestion",
   },
@@ -30,7 +30,7 @@ const actions: PanelItem[] = [
     title: "Suivi écologique et inventaires",
     description:
       "Suivi de la faune et de la flore, recensement des lémuriens, tortues et habitats forestiers.",
-    image: "/img/haz3.webp",
+    image: "/img/equi-3.webp",
     href: "/news/",
     linkLabel: "Nos études",
   },
@@ -40,7 +40,7 @@ const actions: PanelItem[] = [
     title: "Reboisement et pépinière",
     description:
       "Production de jeunes plants et restauration des zones dégradées avec les habitants du corridor.",
-    image: "/img/equi-6.webp",
+    image: "/img/equi-1.webp",
     href: "/gestion/",
     linkLabel: "Voir la démarche",
   },
@@ -50,7 +50,7 @@ const actions: PanelItem[] = [
     title: "Sensibilisation et appui local",
     description:
       "Animation communautaire, formation et appui aux activités économiques alternatives des familles.",
-    image: "/img/equi-3.webp",
+    image: "/img/equi-6.webp",
     href: "/autres/",
     linkLabel: "Nos activités",
   },
@@ -73,7 +73,7 @@ const results: PanelItem[] = [
     title: "Superficie protégée",
     description:
       "Un corridor forestier géré avec les communes de Mampikony et Port-Bergé, dans la région Sofia.",
-    image: "/img/bio1.webp",
+    image: "/img/haz2.webp",
     href: "/cfb/",
     stat: "60 589 ha",
     statLabel: "Aire protégée gérée",
@@ -85,7 +85,7 @@ const results: PanelItem[] = [
     title: "Lacs suivis",
     description:
       "Inventaires de la tortue « Biara » (Erymnochelys madagascariensis), espèce menacée des zones humides.",
-    image: "/img/bio2.webp",
+    image: "/img/bio1.webp",
     href: "/news/assessment/",
     stat: "10",
     statLabel: "Lacs inventoriés",
@@ -97,7 +97,7 @@ const results: PanelItem[] = [
     title: "Espèces de lémuriens",
     description:
       "Recensement et sécurisation des populations de lémuriens du corridor forestier.",
-    image: "/img/haz2.webp",
+    image: "/img/bio2.webp",
     href: "/news/securisation/",
     stat: "8",
     statLabel: "Espèces recensées",
