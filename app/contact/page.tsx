@@ -58,7 +58,7 @@ export default function ContactPage() {
         imageAlt="Équipe de Bongolava Maitso sur le terrain"
       />
 
-      <section className="py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow eyebrow-dark">Nous joindre</p>
@@ -123,10 +123,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-sand py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Comment ça marche</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,4.5vw,3rem)] text-ink">
+          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Agir avec nous en 3 étapes
           </h2>
 

@@ -19,12 +19,12 @@ export default function Article({
     <>
       <PageHero eyebrow={eyebrow} title={title} image={image} imageAlt={imageAlt} />
 
-      <div className="container-x grid gap-10 py-14 md:py-20 lg:grid-cols-12">
+      <div className="container-x grid gap-10 mt-20 sm:mt-28 lg:grid-cols-12">
         <article className="prose-article lg:col-span-8">{children}</article>
 
         <aside className="lg:col-span-4">
-          <div className="lg:sticky lg:top-24">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-sand">
+          <div className="lg:sticky lg:top-12">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] border border-line bg-sand">
               <Image
                 src={image}
                 alt={imageAlt}
@@ -43,7 +43,7 @@ export default function Article({
               <Link href="/contact" className="btn btn-primary mt-5 w-full">
                 Nous écrire
               </Link>
-              <Link href="/news" className="btn btn-light mt-3 w-full">
+              <Link href="/news" className="btn btn-outline mt-3 w-full">
                 Tous les projets
               </Link>
             </div>

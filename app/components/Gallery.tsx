@@ -41,21 +41,21 @@ export default function Gallery({
 
   return (
     <div>
-      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow eyebrow-dark">Galerie</p>
-          <h2 className="display mt-3 text-3xl text-ink md:text-4xl">{title}</h2>
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4">
+          <p className="eyebrow">Galerie</p>
+          <h2 className="h2-display display text-ink">{title}</h2>
         </div>
-        {subtitle && <p className="max-w-md text-sm leading-relaxed text-body">{subtitle}</p>}
+        {subtitle && <p className="max-w-sm text-[14px] leading-relaxed text-body">{subtitle}</p>}
       </div>
 
-      <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
         {items.map((item, index) => (
           <li key={item.id} className="reveal">
             <button
               type="button"
               onClick={() => setSelected(index)}
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-md border border-line bg-sand"
+              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-sand"
               aria-label={`Agrandir l'image : ${item.alt}`}
             >
               <Image
@@ -79,21 +79,18 @@ export default function Gallery({
           aria-label={current.alt}
           onClick={close}
         >
-          <div
-            className="relative w-full max-w-4xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               onClick={close}
-              className="absolute -top-12 right-0 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"
+              className="absolute -top-12 right-0 grid size-10 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"
               aria-label="Fermer l'image agrandie"
             >
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
             </button>
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px]">
               <Image
                 src={current.src}
                 alt={current.alt}

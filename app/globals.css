@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette sable / encre / soleil inspirée des templates tour operator */
+  /* Palette verte / sable / pêche : thème Bongolava Maitso */
   --color-paper: #f7f5f1;
   --color-sand: #efe9e0;
   --color-line: #e4ded4;
@@ -15,21 +15,22 @@
   --color-moss: #7a8c4f;
   --color-sun: #d98a3f;
   --color-peach: #f6e3c9;
-  --color-scrim: #1a1712;
+  --color-peach-2: #efd3ae;
+  --color-scrim: #14231b;
   --color-success: #2f6b4f;
   --color-success-soft: #e2f0e7;
   --color-danger: #b23b2e;
   --color-danger-soft: #f8e4e1;
 
-  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
 
-  --shadow-card: 0 1px 2px #36425e0f, 0 10px 30px -12px #36425e29;
-  --shadow-lift: 0 2px 4px #36425e14, 0 24px 48px -18px #36425e47;
+  --shadow-card: 0 1px 2px #22302a0f, 0 10px 30px -12px #22302a1f;
+  --shadow-lift: 0 2px 4px #22302a14, 0 24px 48px -18px #22302a3d;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -42,10 +43,11 @@
 
   body {
     background-color: var(--color-paper);
-    color: var(--color-ink);
+    color: var(--color-body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   h1,
@@ -53,7 +55,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
     text-wrap: balance;
   }
 
@@ -69,7 +73,7 @@
   :focus-visible {
     outline: 2px solid var(--color-sun);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   img {
@@ -81,46 +85,50 @@
 @layer components {
   .container-x {
     width: 100%;
-    max-width: 76rem;
+    max-width: 1600px;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .container-x {
       padding-inline: 2rem;
     }
   }
 
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Étiquette de section, comme dans le template tour operator */
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-sun);
-  }
-
-  .eyebrow::before {
-    content: "";
-    width: 1.5rem;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.7;
+    color: var(--color-ink);
   }
 
   .eyebrow-dark {
-    color: var(--color-forest);
+    color: var(--color-ink);
   }
 
+  /* Grand titre display : Bricolage Grotesque 800, très serré */
   .display {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .h2-display {
+    font-size: clamp(2.4rem, 1.5rem + 2.8vw, 4rem);
+    line-height: 0.98;
   }
 
   .btn {
@@ -128,30 +136,32 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    height: 2.75rem;
+    white-space: nowrap;
     border-radius: 999px;
-    padding: 0.8rem 1.35rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.1;
+    padding-inline: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
     text-decoration: none;
     border: 1px solid transparent;
     transition:
-      background-color 0.2s var(--ease-soft),
-      color 0.2s var(--ease-soft),
-      border-color 0.2s var(--ease-soft),
-      transform 0.2s var(--ease-soft),
-      box-shadow 0.2s var(--ease-soft);
+      background-color 0.16s var(--ease-soft),
+      color 0.16s var(--ease-soft),
+      border-color 0.16s var(--ease-soft),
+      transform 0.16s var(--ease-soft);
     cursor: pointer;
   }
 
-  .btn:hover {
-    transform: translateY(-1px);
+  .btn:active {
+    transform: translateY(1px);
   }
 
   .btn-primary {
     background: var(--color-forest);
     color: #fff;
-    box-shadow: 0 10px 24px -12px #1c423299;
+    box-shadow: inset 0 0 0 1px #ffffff2e, 0 6px 18px -8px #1c423299;
   }
 
   .btn-primary:hover {
@@ -161,7 +171,7 @@
   .btn-sun {
     background: var(--color-sun);
     color: #fff;
-    box-shadow: 0 10px 24px -12px #d98a3f99;
+    box-shadow: inset 0 0 0 1px #ffffff2e, 0 6px 18px -8px #d98a3f99;
   }
 
   .btn-sun:hover {
@@ -171,30 +181,66 @@
   .btn-light {
     background: #fff;
     color: var(--color-ink);
-    border-color: var(--color-line);
+    box-shadow: 0 6px 20px -10px #00000059;
   }
 
   .btn-light:hover {
-    background: var(--color-sand);
-    border-color: var(--color-line-strong);
+    background: var(--color-peach);
+  }
+
+  .btn-outline {
+    border-color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: #fff;
   }
 
   .btn-glass {
-    background: #ffffff26;
+    background: #ffffff29;
     color: #fff;
-    border-color: #ffffff59;
-    backdrop-filter: blur(8px);
+    border-color: #ffffff4d;
+    backdrop-filter: blur(14px) saturate(1.2);
   }
 
   .btn-glass:hover {
-    background: #ffffff3d;
+    background: #ffffff40;
+  }
+
+  .btn-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid #ffffffd9;
+    color: #fff;
+    transition:
+      background-color 0.16s var(--ease-soft),
+      color 0.16s var(--ease-soft);
+  }
+
+  .btn-circle:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  /* Verre dépoli de la navigation */
+  .header-glass {
+    background: #ffffff29;
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: inset 0 1px 0 #ffffff40, 0 8px 24px -10px #00000040;
   }
 
   .card {
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    border-radius: var(--radius-md);
     transition:
       transform 0.35s var(--ease-soft),
       box-shadow 0.35s var(--ease-soft),
@@ -232,8 +278,9 @@
 
   .prose-article p {
     margin-bottom: 1.1rem;
+    font-size: 15px;
     line-height: 1.75;
-    color: var(--color-ink-2);
+    color: var(--color-body);
   }
 
   .prose-article p:last-child {
@@ -243,9 +290,72 @@
   .prose-article em {
     font-style: italic;
   }
+
+  /* Champ de formulaire */
+  .field {
+    width: 100%;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.8rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--color-ink);
+    outline: none;
+    transition: border-color 0.16s var(--ease-soft), background-color 0.16s var(--ease-soft);
+  }
+
+  .field::placeholder {
+    color: var(--color-faint);
+  }
+
+  .field:focus {
+    border-color: var(--color-forest);
+    background: #fff;
+  }
+
+  .field-area {
+    border-radius: var(--radius-md);
+    resize: vertical;
+  }
 }
 
-/* Animations à l'apparition, sans JavaScript (scroll-driven) */
+/* Photo du hero : léger flottement, comme le template */
+@keyframes drift {
+  from {
+    transform: scale(1.04) translateY(0);
+  }
+  to {
+    transform: scale(1.04) translateY(-10px);
+  }
+}
+
+.animate-drift {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+/* Déclaration centrale : le texte passe du gris au noir au défilement */
+@supports (animation-timeline: view()) {
+  .statement-fill {
+    color: var(--color-faint);
+    background-image: linear-gradient(90deg, var(--color-ink) 50%, transparent 50%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: statement-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 25% cover 45%;
+  }
+
+  @keyframes statement-fill {
+    to {
+      background-position: 0 0;
+    }
+  }
+}
+
+/* Apparition douce, sans JavaScript */
 @keyframes rise {
   from {
     opacity: 0;
@@ -283,10 +393,16 @@
     scroll-behavior: auto;
   }
 
-
   .reveal,
-  .animate-fade-in {
+  .animate-fade-in,
+  .animate-drift {
     animation: none;
+  }
+
+  .statement-fill {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    color: var(--color-ink);
   }
 
   .btn:hover,

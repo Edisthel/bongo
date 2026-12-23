@@ -27,16 +27,16 @@ export default function ProjectFinder({ projects }: { projects: Project[] }) {
 
   return (
     <div>
-      <div className="card p-5 md:p-6">
+      <div className="rounded-[14px] bg-white p-5 sm:p-6">
         <div className="grid gap-4 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5">
             <label
               htmlFor="recherche-projet"
-              className="text-xs font-semibold uppercase tracking-[0.14em] text-faint"
+              className="text-[12px] font-semibold uppercase tracking-[0.08em] text-faint"
             >
               Rechercher un projet
             </label>
-            <div className="mt-2 flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2.5">
+            <div className="mt-2 flex h-12 items-center gap-2 rounded-full border border-line bg-paper px-5">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="shrink-0 text-faint">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
@@ -52,7 +52,7 @@ export default function ProjectFinder({ projects }: { projects: Project[] }) {
             </div>
           </div>
           <div className="md:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-faint">
               Thème
             </p>
             <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filtrer par thème">
@@ -72,49 +72,51 @@ export default function ProjectFinder({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      <p className="mt-6 text-sm text-faint" aria-live="polite">
+      <p className="mt-6 text-[13px] text-faint" aria-live="polite">
         {filtered.length} projet{filtered.length > 1 ? "s" : ""}
       </p>
 
       {filtered.length > 0 ? (
-        <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => (
-            <article key={project.slug} className="card card-hover reveal flex flex-col overflow-hidden">
-              <Link href={project.href} className="block">
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.shortTitle}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-ink">
-                    {project.category}
-                  </span>
-                </div>
+            <article key={project.slug} className="reveal flex flex-col">
+              <Link href={project.href} className="group relative block overflow-hidden rounded-[14px]">
+                <Image
+                  src={project.image}
+                  alt={project.shortTitle}
+                  width={765}
+                  height={574}
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[12px] font-medium text-ink backdrop-blur">
+                  {project.category}
+                </span>
               </Link>
-              <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-faint">
+              <div className="flex flex-1 flex-col pt-4">
+                <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-faint">
                   Projet · {project.year}
                 </p>
-                <h2 className="mt-2 font-display text-xl font-semibold leading-snug text-ink">
+                <h2 className="mt-2 font-sans text-[19px] font-semibold leading-snug tracking-[-0.01em] text-ink">
                   <Link href={project.href} className="hover:text-forest">
                     {project.shortTitle}
                   </Link>
                 </h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-body">
+                <p className="mt-2 flex-1 text-[14px] leading-relaxed text-body">
                   {project.excerpt}
                 </p>
                 <Link
                   href={project.href}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-forest-dark"
+                  className="group mt-4 inline-flex items-center gap-2 self-start text-[13px] font-semibold text-ink"
                   aria-label={`Lire l'étude : ${project.shortTitle}`}
                 >
-                  Lire l&apos;étude
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  <span className="border-b border-ink/40 pb-0.5 transition-colors group-hover:border-ink">
+                    Lire l&apos;étude
+                  </span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
                   </svg>
                 </Link>
               </div>
@@ -122,8 +124,8 @@ export default function ProjectFinder({ projects }: { projects: Project[] }) {
           ))}
         </div>
       ) : (
-        <div className="mt-4 rounded-lg border border-dashed border-line-strong bg-white p-10 text-center">
-          <p className="font-display text-lg font-semibold text-ink">Aucun projet trouvé</p>
+        <div className="mt-4 rounded-[14px] border border-dashed border-line-strong bg-white p-10 text-center">
+          <p className="font-sans text-lg font-semibold text-ink">Aucun projet trouvé</p>
           <p className="mt-1 text-sm text-body">
             Essayez un autre mot-clé ou choisissez le thème « Tous ».
           </p>
@@ -133,7 +135,7 @@ export default function ProjectFinder({ projects }: { projects: Project[] }) {
               setQuery("");
               setTheme("Tous");
             }}
-            className="btn btn-light mt-4"
+            className="btn btn-outline mt-4"
           >
             Réinitialiser
           </button>

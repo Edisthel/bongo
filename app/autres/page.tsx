@@ -81,10 +81,10 @@ export default function AutresPage() {
         imageAlt="Communauté locale lors d'une activité de Bongolava Maitso"
       />
 
-      <section className="py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Nos activités</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,4.5vw,3rem)] text-ink">
+          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Des actions au service des communautés
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">
@@ -117,10 +117,10 @@ export default function AutresPage() {
         </div>
       </section>
 
-      <section className="bg-sand py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Témoignages</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,4.5vw,3rem)] text-ink">
+          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Paroles des communautés
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">

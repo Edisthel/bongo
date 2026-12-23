@@ -73,7 +73,7 @@ export default function CfbPage() {
         imageAlt="Paysage forestier du corridor Bongolava"
       />
 
-      <section className="py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {keyFacts.map((fact) => (
@@ -90,10 +90,10 @@ export default function CfbPage() {
         </div>
       </section>
 
-      <section className="bg-sand py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Présentation</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,4.5vw,3rem)] text-ink">
+          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Une biodiversité et un patrimoine à transmettre
           </h2>
 
@@ -113,7 +113,7 @@ export default function CfbPage() {
 
           <div className="reveal mt-6 grid gap-5 md:grid-cols-3">
             {activities.map((item) => (
-              <article key={item.title} className="rounded-lg border border-line bg-white p-6">
+              <article key={item.title} className="rounded-[14px] border border-line bg-white p-6">
                 <h3 className="font-display text-lg font-semibold text-ink">
                   {item.title}
                 </h3>
@@ -124,7 +124,7 @@ export default function CfbPage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x grid gap-6 md:grid-cols-2">
           <div className="card reveal p-7 md:p-9">
             <p className="eyebrow eyebrow-dark">Cadre de travail</p>
@@ -165,7 +165,7 @@ export default function CfbPage() {
         </div>
       </section>
 
-      <section className="bg-sand py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x">
           <Gallery
             title="Faune et paysages du corridor"

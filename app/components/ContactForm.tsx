@@ -20,12 +20,7 @@ export default function ContactForm() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const body = [
-      `Nom : ${name}`,
-      `E-mail : ${email}`,
-      "",
-      message,
-    ].join("\n");
+    const body = [`Nom : ${name}`, `E-mail : ${email}`, "", message].join("\n");
     const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
       `[Bongolava Maitso] ${subject}`,
     )}&body=${encodeURIComponent(body)}`;
@@ -33,14 +28,13 @@ export default function ContactForm() {
     setSent(true);
   }
 
-  const field =
-    "w-full rounded-md border border-line bg-paper px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-forest focus:bg-white";
+  const label = "mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.08em] text-faint";
 
   return (
-    <form onSubmit={handleSubmit} className="card p-6 md:p-8">
+    <form onSubmit={handleSubmit} className="rounded-[14px] bg-white p-6 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="nom" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-faint">
+          <label htmlFor="nom" className={label}>
             Nom
           </label>
           <input
@@ -50,12 +44,12 @@ export default function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Votre nom"
-            className={field}
+            className="field"
             autoComplete="name"
           />
         </div>
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-faint">
+          <label htmlFor="email" className={label}>
             E-mail
           </label>
           <input
@@ -66,13 +60,13 @@ export default function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="vous@exemple.com"
-            className={field}
+            className="field"
             autoComplete="email"
           />
         </div>
       </div>
       <div className="mt-4">
-        <label htmlFor="sujet" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-faint">
+        <label htmlFor="sujet" className={label}>
           Sujet
         </label>
         <select
@@ -80,7 +74,7 @@ export default function ContactForm() {
           name="sujet"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className={field}
+          className="field"
         >
           {SUBJECTS.map((s) => (
             <option key={s} value={s}>
@@ -90,7 +84,7 @@ export default function ContactForm() {
         </select>
       </div>
       <div className="mt-4">
-        <label htmlFor="message" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-faint">
+        <label htmlFor="message" className={label}>
           Message
         </label>
         <textarea
@@ -101,20 +95,20 @@ export default function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Expliquez-nous votre demande en quelques lignes."
-          className={`${field} resize-y`}
+          className="field field-area"
         />
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button type="submit" className="btn btn-primary">
           Préparer l&apos;e-mail
         </button>
-        <p className="text-xs text-faint">
+        <p className="text-[12px] text-faint">
           Ouvre votre logiciel de messagerie. Aucune donnée n&apos;est envoyée à
           un serveur.
         </p>
       </div>
       {sent && (
-        <p className="mt-4 rounded-md bg-success-soft px-4 py-3 text-sm text-success" role="status">
+        <p className="mt-4 rounded-[10px] bg-success-soft px-4 py-3 text-sm text-success" role="status">
           Si votre logiciel de messagerie ne s&apos;ouvre pas, écrivez-nous à{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
             {CONTACT_EMAIL}

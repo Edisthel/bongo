@@ -74,49 +74,50 @@ const ZONES = [
 export default function SeasonChart() {
   return (
     <div>
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-8 md:grid-cols-3">
         {ZONES.map((zone) => (
-          <article key={zone.name} className="card card-hover overflow-hidden">
-            <div className="relative aspect-[16/10] overflow-hidden">
+          <article key={zone.name} className="reveal">
+            <div className="relative overflow-hidden rounded-[14px]">
               <Image
                 src={zone.image}
                 alt={`${zone.name} — ${zone.tag}`}
-                fill
+                width={765}
+                height={574}
                 loading="lazy"
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover"
+                className="aspect-[4/3] w-full object-cover"
               />
-              <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-ink">
+              <span className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[12px] font-medium text-ink backdrop-blur">
                 {zone.tag}
               </span>
             </div>
-            <div className="p-5">
+            <div className="mt-4">
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-display text-xl font-semibold text-ink">{zone.name}</h3>
-                <span className="whitespace-nowrap text-xs font-semibold text-sun">
+                <h3 className="display text-[1.7rem] text-ink">{zone.name}</h3>
+                <span className="whitespace-nowrap text-[12px] font-semibold text-sun">
                   {zone.season}
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-body">{zone.desc}</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-body">{zone.desc}</p>
             </div>
           </article>
         ))}
       </div>
 
-      <div className="card mt-6 overflow-hidden p-5 md:p-7">
+      <div className="mt-8 rounded-[14px] bg-white p-5 sm:p-7">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
-            <h3 className="font-display text-xl font-semibold text-ink">
+            <h3 className="font-sans text-[17px] font-semibold tracking-[-0.01em] text-ink">
               Le corridor par saison
             </h3>
-            <p className="mt-1 text-sm text-body">
+            <p className="mt-1 text-[14px] text-body">
               Saison sèche de mai à octobre, saison des pluies de novembre à avril.
             </p>
           </div>
-          <ul className="flex flex-wrap gap-3 text-xs text-body" aria-label="Légende">
+          <ul className="flex flex-wrap gap-3 text-[12px] text-body" aria-label="Légende">
             {(Object.keys(STATUS_LABEL) as Status[]).map((s) => (
               <li key={s} className="flex items-center gap-1.5">
-                <span className={`h-3 w-3 rounded-sm ${CELL[s].split(" ")[0]}`} aria-hidden="true" />
+                <span className={`size-3 rounded-[3px] ${CELL[s].split(" ")[0]}`} aria-hidden="true" />
                 {STATUS_LABEL[s]}
               </li>
             ))}
@@ -130,11 +131,11 @@ export default function SeasonChart() {
             </caption>
             <thead>
               <tr>
-                <th scope="col" className="w-48 text-left text-xs font-semibold uppercase tracking-[0.12em] text-faint">
+                <th scope="col" className="w-48 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
                   Zone
                 </th>
                 {MONTHS.map((m) => (
-                  <th key={m} scope="col" className="pb-1 text-center text-[0.68rem] font-semibold uppercase tracking-wide text-faint">
+                  <th key={m} scope="col" className="pb-1 text-center text-[11px] font-semibold uppercase tracking-wide text-faint">
                     {m}
                   </th>
                 ))}
@@ -145,13 +146,13 @@ export default function SeasonChart() {
                 <tr key={row.zone}>
                   <th scope="row" className="pr-3 text-left align-middle">
                     <span className="block font-semibold text-ink">{row.zone}</span>
-                    <span className="block text-xs font-normal text-faint">{row.note}</span>
+                    <span className="block text-[12px] font-normal text-faint">{row.note}</span>
                   </th>
                   {row.statuses.map((status, i) => (
                     <td key={i} className="px-0.5">
                       <span
                         title={`${MONTHS[i]} : ${STATUS_LABEL[status]}`}
-                        className={`grid h-8 place-items-center rounded-md text-[0.62rem] font-semibold uppercase tracking-wide ${CELL[status]}`}
+                        className={`grid h-8 place-items-center rounded-[6px] text-[11px] font-semibold uppercase tracking-wide ${CELL[status]}`}
                       >
                         <span className="sr-only">{STATUS_LABEL[status]}</span>
                         <span aria-hidden="true" className="hidden xl:inline">
@@ -165,9 +166,9 @@ export default function SeasonChart() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-xs text-faint">
+        <p className="mt-4 text-[12px] text-faint">
           En saison des pluies, certains accès du corridor sont difficiles.{" "}
-          <Link href="/contact" className="font-semibold text-forest underline underline-offset-2 hover:text-forest-dark">
+          <Link href="/contact" className="font-semibold text-ink underline underline-offset-2 hover:text-forest">
             Contactez-nous
           </Link>{" "}
           pour préparer une visite ou une mission.

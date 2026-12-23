@@ -128,7 +128,7 @@ export default function GestionPage() {
         imageAlt="Forêt du corridor Bongolava"
       />
 
-      <section className="py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
@@ -162,7 +162,7 @@ export default function GestionPage() {
           </div>
 
           <div className="space-y-6 lg:col-span-8">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line bg-sand">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] border border-line bg-sand">
               <Image
                 src="/img/bio5.webp"
                 alt="Vue de la forêt sèche du corridor forestier Bongolava"
@@ -205,10 +205,10 @@ export default function GestionPage() {
         </div>
       </section>
 
-      <section className="bg-sand py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Équipe</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,4.5vw,3rem)] text-ink">
+          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Équipe de gestion du corridor
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">
@@ -243,10 +243,10 @@ export default function GestionPage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
+      <section className="mt-20 sm:mt-28">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Partenaires</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,4.5vw,3rem)] text-ink">
+          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Nos partenaires
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">
