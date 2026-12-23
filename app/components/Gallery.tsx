@@ -55,7 +55,7 @@ export default function Gallery({
             <button
               type="button"
               onClick={() => setSelected(index)}
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-sand"
+              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[26px] bg-sand"
               aria-label={`Agrandir l'image : ${item.alt}`}
             >
               <Image
@@ -90,7 +90,7 @@ export default function Gallery({
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
             </button>
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[26px]">
               <Image
                 src={current.src}
                 alt={current.alt}

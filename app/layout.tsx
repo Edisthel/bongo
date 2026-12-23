@@ -1,19 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Poppins } from "next/font/google";
+import { Caveat_Brush, Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Footer from "./components/Footer";
 import { CONTACT_EMAIL, CONTACT_PHONE, SITE_NAME, SITE_URL } from "./content";
 
-const bricolage = Bricolage_Grotesque({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-poppins",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const caveat = Caveat_Brush({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -84,7 +92,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1c4232",
+  themeColor: "#103d31",
 };
 
 const jsonLd = {
@@ -118,21 +126,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${bricolage.variable} ${poppins.variable}`}>
+    <html lang="fr" className={`${interTight.variable} ${inter.variable} ${caveat.variable}`}>
       <body>
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-canopy focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
         >
           Aller au contenu
         </a>
-        <main id="contenu">{children}</main>
+        <div id="contenu">{children}</div>
         <Footer />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
         />
       </body>
     </html>
   );
 }
+
+const ld = jsonLd;

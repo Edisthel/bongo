@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Hero from "./components/Hero";
-import Gallery from "./components/Gallery";
-import SeasonChart from "./components/SeasonChart";
 import Cta from "./components/Cta";
-import { PROJECTS, TEAM_GALLERY, SITE_URL } from "./content";
+import ExpandPanels, { type PanelItem } from "./components/ExpandPanels";
+import Hero from "./components/Hero";
+import { PROJECTS, SITE_URL } from "./content";
 
 export const metadata: Metadata = {
   title: "Bongolava Maitso — Aire Protégée du Corridor Forestier Bongolava",
@@ -14,89 +13,133 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const actions = [
+const actions: PanelItem[] = [
   {
+    id: "gestion",
     number: "01",
-    title: "Engagement communautaire",
-    text: "Les populations locales sont au cœur de notre projet. Les communautés riveraines participent à la gestion et aux décisions.",
-  },
-  {
-    number: "02",
-    title: "Protection de la biodiversité",
-    text: "Préserver la forêt sèche, les lémuriens, les tortues et les zones humides de l'aire protégée.",
-  },
-  {
-    number: "03",
-    title: "Innovation",
-    text: "Outils technologiques modernes et cartes interactives pour appuyer le suivi et la décision.",
-  },
-  {
-    number: "04",
-    title: "Appui aux familles",
-    text: "Soutien moral, social et matériel, actions solidaires et formation au vivre-ensemble.",
-  },
-];
-
-const keyFacts = [
-  {
-    label: "Meilleure période",
-    value: "Mai à octobre",
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-      </>
-    ),
-  },
-  {
-    label: "Superficie protégée",
-    value: "60 589 hectares",
-    icon: (
-      <>
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-        <circle cx="12" cy="10" r="3" />
-      </>
-    ),
-  },
-  {
-    label: "Statut de protection",
-    value: "Catégorie V · IUCN",
-    icon: (
-      <>
-        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-      </>
-    ),
-  },
-];
-
-const marqueeValues = [
-  "Gestion durable",
-  "Biodiversité",
-  "Communautés locales",
-  "Corridor forestier",
-  "Région Sofia",
-  "Reboisement",
-  "Sensibilisation",
-];
-
-const services = [
-  {
     title: "Gestion de l'aire protégée",
-    text: "Mise en œuvre du plan de gestion, zonage et transferts de gestion avec les communautés.",
+    description:
+      "Mise en œuvre du plan de gestion, zonage et transferts de gestion avec les communautés riveraines.",
+    image: "/img/bio5.webp",
+    href: "/gestion/",
+    linkLabel: "Notre gestion",
   },
   {
-    title: "Suivi écologique & inventaires",
-    text: "Suivi de la faune et de la flore, recensement des lémuriens, tortues et habitats forestiers.",
+    id: "suivi",
+    number: "02",
+    title: "Suivi écologique et inventaires",
+    description:
+      "Suivi de la faune et de la flore, recensement des lémuriens, tortues et habitats forestiers.",
+    image: "/img/haz3.webp",
+    href: "/news/",
+    linkLabel: "Nos études",
   },
   {
-    title: "Reboisement & pépinière",
-    text: "Production de jeunes plants et restauration des zones dégradées avec les riverains.",
+    id: "reboisement",
+    number: "03",
+    title: "Reboisement et pépinière",
+    description:
+      "Production de jeunes plants et restauration des zones dégradées avec les habitants du corridor.",
+    image: "/img/equi-6.webp",
+    href: "/gestion/",
+    linkLabel: "Voir la démarche",
   },
   {
-    title: "Sensibilisation & appui local",
-    text: "Animation communautaire, formation et appui aux activités économiques alternatives.",
+    id: "communautes",
+    number: "04",
+    title: "Sensibilisation et appui local",
+    description:
+      "Animation communautaire, formation et appui aux activités économiques alternatives des familles.",
+    image: "/img/equi-3.webp",
+    href: "/autres/",
+    linkLabel: "Nos activités",
   },
+  {
+    id: "recherche",
+    number: "05",
+    title: "Recherche et partenariats",
+    description:
+      "Études scientifiques, cartographie participative et collaboration avec les universités et ONG.",
+    image: "/img/bio3.webp",
+    href: "/news/",
+    linkLabel: "Lire les études",
+  },
+];
+
+const results: PanelItem[] = [
+  {
+    id: "superficie",
+    number: "01",
+    title: "Superficie protégée",
+    description:
+      "Un corridor forestier géré avec les communes de Mampikony et Port-Bergé, dans la région Sofia.",
+    image: "/img/bio1.webp",
+    href: "/cfb/",
+    stat: "60 589 ha",
+    statLabel: "Aire protégée gérée",
+    linkLabel: "Le corridor",
+  },
+  {
+    id: "lacs",
+    number: "02",
+    title: "Lacs suivis",
+    description:
+      "Inventaires de la tortue « Biara » (Erymnochelys madagascariensis), espèce menacée des zones humides.",
+    image: "/img/bio2.webp",
+    href: "/news/assessment/",
+    stat: "10",
+    statLabel: "Lacs inventoriés",
+    linkLabel: "L'étude",
+  },
+  {
+    id: "lemuriens",
+    number: "03",
+    title: "Espèces de lémuriens",
+    description:
+      "Recensement et sécurisation des populations de lémuriens du corridor forestier.",
+    image: "/img/haz2.webp",
+    href: "/news/securisation/",
+    stat: "8",
+    statLabel: "Espèces recensées",
+    linkLabel: "L'étude",
+  },
+  {
+    id: "plants",
+    number: "04",
+    title: "Jeunes plants mis en terre",
+    description:
+      "Pépinière communautaire et reforestation des fragments forestiers dégradés.",
+    image: "/img/equi-1.webp",
+    href: "/news/protection/",
+    stat: "6 873",
+    statLabel: "Plants plantés avec les riverains",
+    linkLabel: "L'étude",
+  },
+];
+
+const timeline = [
+  {
+    year: "1961",
+    title: "Les premiers classements",
+    text: "Les forêts du corridor sont classées pour protéger les bassins versants et les ressources naturelles de la région Sofia.",
+  },
+  {
+    year: "2015",
+    title: "Naissance de l'aire protégée",
+    text: "Le Corridor Forestier Bongolava obtient le statut d'aire protégée de catégorie V, gérée avec les communautés locales.",
+  },
+  {
+    year: "Aujourd'hui",
+    title: "Une gestion partagée",
+    text: "Fikambanana Bongolava Maitso coordonne le suivi écologique, le reboisement et le développement communautaire.",
+  },
+];
+
+const stats = [
+  { value: "60 589", label: "hectares protégés" },
+  { value: "7", label: "communes rurales" },
+  { value: "54", label: "fokontany riverains" },
+  { value: "8", label: "espèces de lémuriens" },
 ];
 
 export default function Home() {
@@ -112,6 +155,8 @@ export default function Home() {
     })),
   };
 
+  const miniProjects = PROJECTS.slice(0, 2);
+
   return (
     <>
       <script
@@ -121,279 +166,178 @@ export default function Home() {
 
       <Hero />
 
-      {/* 1. Découvrir : texte à gauche, grande image à droite */}
-      <section className="container-x mt-24 grid items-center gap-10 sm:mt-32 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.62fr)] lg:gap-16">
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-4">
+      {/* 1. Découvrir : texte à gauche, image carrée et mini-cartes à droite */}
+      <section id="decouvrir" className="container-x scroll-mt-6 pt-20 sm:pt-28">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div className="flex flex-col gap-6">
             <p className="eyebrow">Découvrir le corridor</p>
-            <h2 className="display text-[clamp(2.8rem,1.6rem+4vw,5.2rem)] text-ink">
-              Découvrir Bongolava avec nous
+            <h2 className="display text-[clamp(2.2rem,1.4rem+3vw,3.9rem)] text-ink">
+              Découvrir Bongolava avec{" "}
+              <span className="script text-[1.1em]">nous</span>
             </h2>
-          </div>
-          <p className="max-w-sm text-[15px] leading-relaxed text-body">
-            60 589 hectares de forêt sèche décidue, à cheval entre Mampikony et
-            Port-Bergé. Découvrez une aire protégée gérée avec les communautés
-            riveraines, entre suivi scientifique et développement local.
-          </p>
-          <Link
-            href="/cfb"
-            className="group inline-flex min-h-10 items-center gap-2 self-start text-[14px] font-semibold text-ink"
-          >
-            <span className="border-b border-ink/40 pb-0.5 transition-colors group-hover:border-ink">
-              Explorer le corridor
-            </span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </Link>
-        </div>
-        <div className="overflow-hidden rounded-[14px]">
-          <Image
-            src="/img/2.webp"
-            alt="Paysage forestier du corridor Bongolava"
-            width={1600}
-            height={800}
-            loading="lazy"
-            sizes="(max-width: 1024px) 100vw, 62vw"
-            className="aspect-[16/8] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
-          />
-        </div>
-      </section>
-
-      {/* 2. Déclaration centrale qui se remplit au défilement */}
-      <section className="container-x mt-28 max-w-[1100px] text-center sm:mt-40">
-        <h2 className="sr-only">Notre promesse</h2>
-        <p className="statement-fill display text-[clamp(2rem,1.3rem+2.6vw,3.6rem)] leading-[1.04]">
-          Protéger la forêt, accompagner les communautés et transmettre un
-          patrimoine vivant aux générations futures.
-        </p>
-      </section>
-
-      {/* 3. Panneau pêche : pourquoi protéger Bongolava */}
-      <section className="container-x mt-28 sm:mt-40">
-        <div className="grid gap-8 rounded-[14px] bg-peach p-4 sm:p-6 md:grid-cols-[minmax(220px,300px)_1fr] lg:grid-cols-[minmax(240px,320px)_1fr_minmax(220px,300px)] lg:items-center lg:gap-14 lg:p-7">
-          <div className="relative overflow-hidden rounded-[10px]">
-            <Image
-              src="/img/bio5.webp"
-              alt="Forêt sèche du corridor forestier Bongolava"
-              width={765}
-              height={1100}
-              loading="lazy"
-              sizes="(max-width: 768px) 100vw, 320px"
-              className="aspect-[4/3] w-full object-cover md:aspect-[3/4]"
-            />
-            <span className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[12px] font-medium text-ink backdrop-blur">
-              Aire protégée
-            </span>
-            <Link
-              href="/cfb"
-              className="btn btn-light absolute bottom-4 left-1/2 h-10 -translate-x-1/2 !px-4 text-[12px]"
-            >
-              Explorer
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
-
-          <div className="flex flex-col gap-5 md:py-6">
-            <p className="eyebrow text-ink">Notre promesse</p>
-            <h2 className="display max-w-md text-[clamp(2.6rem,1.6rem+3vw,4.6rem)] text-ink">
-              Pourquoi protéger Bongolava ?
-            </h2>
-            <p className="max-w-md text-[15px] leading-relaxed text-ink/85">
-              Forêt sèche, lémuriens, tortues et zones humides : le corridor
-              abrite un patrimoine unique. Sa gestion concilie conservation de
-              la nature et développement des communautés riveraines.
+            <p className="max-w-md text-[15px] leading-relaxed text-muted">
+              60 589 hectares de forêt sèche décidue, à cheval entre Mampikony
+              et Port-Bergé. Découvrez une aire protégée gérée avec les
+              communautés riveraines, entre suivi scientifique et développement
+              local.
             </p>
-          </div>
-
-          <dl className="grid gap-3 md:col-span-2 md:grid-cols-3 lg:col-span-1 lg:grid-cols-1">
-            {keyFacts.map((fact) => (
-              <div
-                key={fact.label}
-                className="grid grid-cols-[auto_1fr] items-center gap-x-4 rounded-[10px] bg-white/60 p-4"
-              >
-                <dt className="contents">
-                  <span className="row-span-2 inline-flex size-10 items-center justify-center rounded-full bg-white text-ink">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      {fact.icon}
-                    </svg>
-                  </span>
-                  <span className="text-[12px] text-body">{fact.label}</span>
-                </dt>
-                <dd className="col-start-2 text-[15px] font-semibold text-ink">
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* 4. Nos actions, numérotées */}
-      <section className="container-x mt-24 grid gap-12 sm:mt-32 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
-        <div className="flex flex-col gap-6 lg:sticky lg:top-12 lg:self-start">
-          <div className="flex flex-col gap-4">
-            <p className="eyebrow">Notre engagement</p>
-            <h2 className="h2-display display text-ink">
-              Sur le terrain, toute l&apos;année
-            </h2>
-          </div>
-          <p className="max-w-sm text-[14px] leading-relaxed text-body">
-            Nous agissons dans une démarche durable et transparente, avec les
-            habitants et les partenaires du territoire.
-          </p>
-          <Link href="/gestion" className="btn btn-outline self-start">
-            Notre gestion
-          </Link>
-        </div>
-
-        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {actions.map((action) => (
-            <article key={action.number} className="reveal border-t border-line-strong pt-5">
-              <span className="font-display text-[15px] font-semibold text-sun">
-                {action.number}
-              </span>
-              <h3 className="mt-3 font-sans text-[19px] font-semibold tracking-[-0.01em] text-ink">
-                {action.title}
-              </h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-body">
-                {action.text}
-              </p>
-            </article>
-          ))}
-          <div className="sm:col-span-2">
-            <ul className="grid gap-x-10 gap-y-4 rounded-[14px] bg-white/70 p-6 sm:grid-cols-2">
-              {services.map((service) => (
-                <li key={service.title} className="flex gap-3">
-                  <span className="mt-1.5 size-2 shrink-0 rounded-full bg-sun" aria-hidden="true" />
-                  <div>
-                    <p className="text-[15px] font-semibold text-ink">{service.title}</p>
-                    <p className="mt-0.5 text-[13px] leading-relaxed text-body">
-                      {service.text}
-                    </p>
-                  </div>
+            <ul className="grid gap-3 text-[14px] text-soft sm:grid-cols-2">
+              {[
+                "Forêt sèche et zones humides",
+                "Lémuriens, tortues et oiseaux",
+                "Gestion communautaire",
+                "Reboisement et pépinière",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-2.5">
+                  <span className="size-1.5 shrink-0 rounded-full bg-leaf" aria-hidden="true" />
+                  {item}
                 </li>
               ))}
             </ul>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/cfb/" className="btn btn-primary">
+                Explorer le corridor
+              </Link>
+              <Link href="/news/" className="btn btn-outline">
+                Nos études
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* 5. Projets clés */}
-      <section className="container-x mt-32 sm:mt-44">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-col gap-4">
-            <p className="eyebrow">Projets clés</p>
-            <h2 className="h2-display display text-ink">
-              Des études au service de la conservation
-            </h2>
-          </div>
-          <Link href="/news" className="btn btn-outline self-start md:self-auto">
-            Tous les projets
-          </Link>
-        </div>
-
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {PROJECTS.map((project) => (
-            <article key={project.slug} className="reveal flex flex-col">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="relative overflow-hidden rounded-[26px] sm:row-span-2">
+              <Image
+                src="/img/2.webp"
+                alt="Paysage forestier du corridor Bongolava"
+                width={800}
+                height={1000}
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="aspect-[4/3] h-full w-full object-cover sm:aspect-[4/5]"
+              />
+            </div>
+            {miniProjects.map((project) => (
               <Link
+                key={project.slug}
                 href={project.href}
-                className="group relative block overflow-hidden rounded-[14px]"
+                className="group relative isolate flex min-h-[180px] flex-col justify-end overflow-hidden rounded-[26px] p-4 text-white"
               >
                 <Image
                   src={project.image}
                   alt={project.shortTitle}
-                  width={765}
-                  height={574}
+                  fill
                   loading="lazy"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  sizes="(max-width: 640px) 100vw, 25vw"
+                  className="-z-10 object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-white/85 px-3 py-1 text-[12px] font-medium text-ink backdrop-blur">
-                  {project.category}
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim via-scrim/40 to-transparent" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-leaf">
+                  {project.category} · {project.year}
+                </span>
+                <span className="mt-1 font-display text-[16px] font-medium leading-tight">
+                  {project.shortTitle}
                 </span>
               </Link>
-              <div className="flex flex-1 flex-col pt-4">
-                <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-faint">
-                  Projet · {project.year}
-                </p>
-                <h3 className="mt-2 font-sans text-[19px] font-semibold leading-snug tracking-[-0.01em] text-ink">
-                  <Link href={project.href} className="hover:text-forest">
-                    {project.shortTitle}
-                  </Link>
-                </h3>
-                <p className="mt-2 flex-1 text-[14px] leading-relaxed text-body">
-                  {project.excerpt}
-                </p>
-                <Link
-                  href={project.href}
-                  className="group mt-4 inline-flex items-center gap-2 self-start text-[13px] font-semibold text-ink"
-                >
-                  <span className="border-b border-ink/40 pb-0.5 transition-colors group-hover:border-ink">
-                    Lire l&apos;étude
-                  </span>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </Link>
-              </div>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 6. Le corridor en saisons */}
-      <section className="container-x mt-28 sm:mt-36">
+      {/* 2. Ce que nous faisons */}
+      <section id="actions" className="container-x scroll-mt-6 pt-20 sm:pt-28">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-4">
-            <p className="eyebrow">Le corridor en saisons</p>
-            <h2 className="h2-display display text-ink">
-              Trois secteurs, deux saisons
+            <p className="eyebrow">Ce que nous faisons</p>
+            <h2 className="h2-display display max-w-2xl text-ink">
+              Des actions concrètes,{" "}
+              <span className="script text-[1.1em]">sur le terrain</span>
             </h2>
           </div>
-          <p className="max-w-md text-[14px] leading-relaxed text-body">
-            Du nord de Port-Bergé aux lacs du corridor, découvrez les secteurs
-            suivis par l&apos;équipe et les meilleures périodes pour les
-            visiter.
+          <p className="max-w-sm text-[14px] leading-relaxed text-muted">
+            Nous agissons dans une démarche durable et transparente, avec les
+            habitants et les partenaires du territoire.
           </p>
         </div>
-        <div className="reveal mt-10">
-          <SeasonChart />
+        <div className="mt-10">
+          <ExpandPanels items={actions} variant="cards" label="Nos domaines d'action" />
         </div>
       </section>
 
-      {/* 7. Galerie */}
-      <section className="container-x mt-28 sm:mt-36">
-        <Gallery
-          title="Nos équipes en action"
-          subtitle="Sur le terrain, au plus près des communautés et de la forêt."
-          items={TEAM_GALLERY}
-        />
-      </section>
-
-      {/* Bandeau de valeurs */}
-      <div className="mt-24 overflow-hidden border-y border-line bg-paper py-4 sm:mt-32" aria-hidden="true">
-        <div className="marquee-track">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center">
-              {marqueeValues.map((value) => (
-                <span
-                  key={`${copy}-${value}`}
-                  className="flex items-center gap-6 px-6 font-display text-sm font-bold uppercase tracking-[0.08em] text-ink"
-                >
-                  {value}
-                  <span className="size-1.5 rounded-full bg-sun" />
-                </span>
-              ))}
+      {/* 3. Bande verte : résultats mesurables */}
+      <section id="resultats" className="mt-20 bg-canopy-2 py-20 text-white sm:mt-28 sm:py-28">
+        <div className="container-x scroll-mt-6">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="flex flex-col gap-4">
+              <p className="eyebrow eyebrow-dark">Nos résultats</p>
+              <h2 className="h2-display display max-w-2xl text-white">
+                De l&apos;engagement à des résultats{" "}
+                <span className="script text-[1.1em] text-leaf">mesurables</span>
+              </h2>
             </div>
-          ))}
+            <p className="max-w-sm text-[14px] leading-relaxed text-on-dark/70">
+              Quelques chiffres clés de notre gestion de l&apos;aire protégée
+              et de notre travail avec les communautés riveraines.
+            </p>
+          </div>
+          <div className="mt-10">
+            <ExpandPanels items={results} variant="panels" label="Chiffres clés" />
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* 3bis. Bande verte : titre script, statistiques et chronologie */}
+      <section className="bg-canopy py-20 text-white sm:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div className="flex flex-col gap-6">
+            <p className="eyebrow eyebrow-dark">Notre mission</p>
+            <h2 className="display text-[clamp(2.2rem,1.4rem+3vw,3.8rem)] leading-[1.02] text-white">
+              Nous protégeons la forêt{" "}
+              <span className="script text-[1.15em] text-leaf">et la faune</span>
+            </h2>
+            <p className="max-w-md text-[15px] leading-relaxed text-on-dark/75">
+              Fikambanana Bongolava Maitso est une association locale à but non
+              lucratif. Elle gère l&apos;Aire Protégée du Corridor Forestier
+              Bongolava et accompagne le développement des communautés de la
+              région Sofia.
+            </p>
+            <dl className="mt-2 grid grid-cols-2 gap-6 border-t border-white/15 pt-6 sm:grid-cols-4 lg:grid-cols-2">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-1">
+                  <dt className="order-2 text-[13px] text-on-dark/65">{stat.label}</dt>
+                  <dd className="order-1 font-display text-[clamp(1.8rem,1.4rem+1.6vw,2.6rem)] font-medium leading-none text-white">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <ol className="relative flex flex-col gap-8 border-l border-white/15 pl-7">
+            {timeline.map((item) => (
+              <li key={item.year} className="relative">
+                <span
+                  className="absolute -left-[35px] top-1.5 size-2.5 rounded-full bg-leaf ring-4 ring-canopy"
+                  aria-hidden="true"
+                />
+                <p className="font-display text-[13px] font-semibold uppercase tracking-[0.12em] text-leaf">
+                  {item.year}
+                </p>
+                <h3 className="mt-1.5 font-display text-[22px] font-medium text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2 max-w-lg text-[14px] leading-relaxed text-on-dark/70">
+                  {item.text}
+                </p>
+              </li>
+            ))}
+            <li className="relative">
+              <Link href="/cfb/" className="btn btn-light">
+                Notre histoire
+              </Link>
+            </li>
+          </ol>
+        </div>
+      </section>
 
       <Cta />
     </>

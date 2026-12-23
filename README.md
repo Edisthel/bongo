@@ -4,12 +4,13 @@ Site officiel de **Bongolava Maitso**, publié sur [bongolavamaitso.mg](https://
 
 ## Design et contenu
 
-Le site reprend le langage visuel du template tour operator « Sandline Journeys » :
+Le site reprend le langage visuel du template conservation « Canopy Trust » :
 
-- **Hero éditorial** : grand titre display (Bricolage Grotesque) traversé par la photo de la forêt, palette sable / encre / terre cuite.
+- **En-tête à 2 niveaux** : barre utilitaire verte, puis navigation en verre au-dessus du hero.
+- **Hero plein cadre** : photo en zoom lent, titre display (Inter Tight) avec mot manuscrit (Caveat Brush), palette forêt `#103d31` / feuille `#3fa074` / brume `#f3f5f2`.
+- **Ce que nous faisons** (accueil) : panneaux extensibles (5 domaines d'action).
+- **Résultats mesurables** (accueil) : bande verte avec 4 panneaux photo et chiffres clés.
 - **Trouver un projet** (`/news/`) : filtre par thème et recherche par mot-clé.
-- **Le corridor en saisons** (accueil) : trois secteurs et un calendrier mensuel des meilleures périodes.
-- **Agir avec nous en 3 étapes** (`/contact/`) : formulaire qui prépare un e-mail (`mailto:`), sans serveur.
 - **Galerie** avec visionneuse accessible (clavier : Échap, flèches).
 - **SEO** : métadonnées par page, Open Graph / Twitter, `sitemap.xml`, `robots.txt`, manifest, données structurées JSON-LD (NGO, ItemList), 404 personnalisée.
 - **Accessibilité** : lien d'évitement, contrastes, `aria-*`, focus visible, animations `prefers-reduced-motion`.

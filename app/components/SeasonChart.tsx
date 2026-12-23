@@ -77,7 +77,7 @@ export default function SeasonChart() {
       <div className="grid gap-8 md:grid-cols-3">
         {ZONES.map((zone) => (
           <article key={zone.name} className="reveal">
-            <div className="relative overflow-hidden rounded-[14px]">
+            <div className="relative overflow-hidden rounded-[26px]">
               <Image
                 src={zone.image}
                 alt={`${zone.name} — ${zone.tag}`}
@@ -104,7 +104,7 @@ export default function SeasonChart() {
         ))}
       </div>
 
-      <div className="mt-8 rounded-[14px] bg-white p-5 sm:p-7">
+      <div className="mt-8 rounded-[26px] bg-white p-5 sm:p-7">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
             <h3 className="font-sans text-[17px] font-semibold tracking-[-0.01em] text-ink">

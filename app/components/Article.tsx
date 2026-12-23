@@ -19,12 +19,12 @@ export default function Article({
     <>
       <PageHero eyebrow={eyebrow} title={title} image={image} imageAlt={imageAlt} />
 
-      <div className="container-x grid gap-10 mt-20 sm:mt-28 lg:grid-cols-12">
+      <div className="container-x grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
         <article className="prose-article lg:col-span-8">{children}</article>
 
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-12">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] border border-line bg-sand">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[26px] border border-line bg-sand">
               <Image
                 src={image}
                 alt={imageAlt}

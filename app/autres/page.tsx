@@ -81,7 +81,7 @@ export default function AutresPage() {
         imageAlt="Communauté locale lors d'une activité de Bongolava Maitso"
       />
 
-      <section className="mt-20 sm:mt-28">
+      <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Nos activités</p>
           <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
@@ -117,7 +117,7 @@ export default function AutresPage() {
         </div>
       </section>
 
-      <section className="mt-20 sm:mt-28">
+      <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow eyebrow-dark">Témoignages</p>
           <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">

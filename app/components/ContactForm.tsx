@@ -31,7 +31,7 @@ export default function ContactForm() {
   const label = "mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.08em] text-faint";
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-[14px] bg-white p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="rounded-[26px] bg-white p-6 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="nom" className={label}>
@@ -108,7 +108,7 @@ export default function ContactForm() {
         </p>
       </div>
       {sent && (
-        <p className="mt-4 rounded-[10px] bg-success-soft px-4 py-3 text-sm text-success" role="status">
+        <p className="mt-4 rounded-[18px] bg-success-soft px-4 py-3 text-sm text-success" role="status">
           Si votre logiciel de messagerie ne s&apos;ouvre pas, écrivez-nous à{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline">
             {CONTACT_EMAIL}
