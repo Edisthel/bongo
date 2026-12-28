@@ -132,7 +132,7 @@ export default function GestionPage() {
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
-              <p className="eyebrow eyebrow-dark">Le corridor</p>
+              <p className="eyebrow">Le corridor</p>
               <h2 className="display mt-3 text-3xl text-ink">
                 Comprendre la gestion
               </h2>
@@ -207,7 +207,7 @@ export default function GestionPage() {
 {/*
       <section className="py-16 sm:py-20">
         <div className="container-x">
-          <p className="eyebrow eyebrow-dark">Équipe</p>
+          <p className="eyebrow">Équipe</p>
           <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Équipe de gestion du corridor
           </h2>
@@ -245,7 +245,7 @@ export default function GestionPage() {
 
       <section className="py-16 sm:py-20">
         <div className="container-x">
-          <p className="eyebrow eyebrow-dark">Partenaires</p>
+          <p className="eyebrow">Partenaires</p>
           <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Nos partenaires
           </h2>
@@ -279,7 +279,7 @@ export default function GestionPage() {
           </div>
         </div>
       </section>
-      ... */}sss
+      ... */}
 
       <Cta />
     </>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="container-x flex min-h-[62svh] flex-col items-center justify-center py-20 text-center">
-      <p className="eyebrow eyebrow-dark">Erreur 404</p>
+      <p className="eyebrow">Erreur 404</p>
       <h1 className="display mt-4 text-[clamp(3rem,10vw,6rem)] text-ink">
         Sentier introuvable
       </h1>
@@ -21,7 +21,7 @@ export default function NotFound() {
         <Link href="/" className="btn btn-primary">
           Retour à l&apos;accueil
         </Link>
-        <Link href="/news" className="btn btn-light">
+        <Link href="/news" className="btn btn-outline">
           Voir nos projets
         </Link>
       </div>

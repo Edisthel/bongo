@@ -31,7 +31,7 @@ export default function ContactForm() {
   const label = "mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.08em] text-faint";
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-[26px] bg-white p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="rounded-[26px] border border-line bg-white p-6 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="nom" className={label}>

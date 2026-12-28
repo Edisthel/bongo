@@ -61,7 +61,7 @@ export default function ContactPage() {
       <section className="py-16 sm:py-20">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="eyebrow eyebrow-dark">Nous joindre</p>
+            <p className="eyebrow">Nous joindre</p>
             <h2 className="display mt-3 text-3xl text-ink md:text-4xl">
               Un contact direct, sur le terrain
             </h2>
@@ -101,7 +101,7 @@ export default function ContactPage() {
                   href="https://www.facebook.com/profile.php?id=100087973928660"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-light !py-2.5 text-sm"
+                  className="btn btn-outline h-10 text-sm"
                 >
                   Facebook
                 </a>
@@ -109,7 +109,7 @@ export default function ContactPage() {
                   href="https://www.linkedin.com/company/FBM"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-light !py-2.5 text-sm"
+                  className="btn btn-outline h-10 text-sm"
                 >
                   LinkedIn
                 </a>
@@ -125,7 +125,7 @@ export default function ContactPage() {
 
       <section className="py-16 sm:py-20">
         <div className="container-x">
-          <p className="eyebrow eyebrow-dark">Comment ça marche</p>
+          <p className="eyebrow">Comment ça marche</p>
           <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Agir avec nous en 3 étapes
           </h2>

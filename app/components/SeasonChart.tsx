@@ -44,7 +44,7 @@ const ROWS: { zone: string; note: string; statuses: Status[] }[] = [
 const CELL: Record<Status, string> = {
   ideal: "bg-forest text-white",
   possible: "bg-peach text-ink",
-  pluies: "bg-sand text-faint",
+  pluies: "bg-sand text-muted",
 };
 
 const ZONES = [
@@ -104,10 +104,10 @@ export default function SeasonChart() {
         ))}
       </div>
 
-      <div className="mt-8 rounded-[26px] bg-white p-5 sm:p-7">
+      <div className="mt-8 rounded-[26px] border border-line bg-white p-5 sm:p-7">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
-            <h3 className="font-sans text-[17px] font-semibold tracking-[-0.01em] text-ink">
+            <h3 className="font-display text-[19px] font-medium text-ink">
               Le corridor par saison
             </h3>
             <p className="mt-1 text-[14px] text-body">
@@ -152,7 +152,7 @@ export default function SeasonChart() {
                     <td key={i} className="px-0.5">
                       <span
                         title={`${MONTHS[i]} : ${STATUS_LABEL[status]}`}
-                        className={`grid h-8 place-items-center rounded-[6px] text-[11px] font-semibold uppercase tracking-wide ${CELL[status]}`}
+                        className={`grid h-8 place-items-center rounded-[8px] text-[11px] font-semibold uppercase tracking-wide ${CELL[status]}`}
                       >
                         <span className="sr-only">{STATUS_LABEL[status]}</span>
                         <span aria-hidden="true" className="hidden xl:inline">

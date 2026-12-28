@@ -92,7 +92,7 @@ export default function CfbPage() {
 
       <section className="py-16 sm:py-20">
         <div className="container-x">
-          <p className="eyebrow eyebrow-dark">Présentation</p>
+          <p className="eyebrow">Présentation</p>
           <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
             Une biodiversité et un patrimoine à transmettre
           </h2>
@@ -127,7 +127,7 @@ export default function CfbPage() {
       <section className="py-16 sm:py-20">
         <div className="container-x grid gap-6 md:grid-cols-2">
           <div className="card reveal p-7 md:p-9">
-            <p className="eyebrow eyebrow-dark">Cadre de travail</p>
+            <p className="eyebrow">Cadre de travail</p>
             <h2 className="display mt-3 text-2xl text-ink md:text-3xl">
               Règles de fonctionnement
             </h2>
@@ -145,7 +145,7 @@ export default function CfbPage() {
             </ul>
           </div>
           <div className="card reveal p-7 md:p-9">
-            <p className="eyebrow eyebrow-dark">Sur le terrain</p>
+            <p className="eyebrow">Sur le terrain</p>
             <h2 className="display mt-3 text-2xl text-ink md:text-3xl">
               Activités principales
             </h2>

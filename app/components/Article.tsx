@@ -35,7 +35,7 @@ export default function Article({
               />
             </div>
             <div className="card mt-5 p-6">
-              <p className="eyebrow eyebrow-dark">Bongolava Maitso</p>
+              <p className="eyebrow">Bongolava Maitso</p>
               <p className="mt-3 text-sm leading-relaxed text-body">
                 Vous souhaitez en savoir plus sur ce projet, le soutenir ou
                 collaborer avec l&apos;équipe ?

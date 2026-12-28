@@ -19,7 +19,7 @@ export default function Cta() {
         <div className="mt-5 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <h2 className="display text-[clamp(2.1rem,1.4rem+2.6vw,3.5rem)] text-white">
-              Faisons grandir le{" "}
+              Faisons grandir{" "}
               <span className="script text-[1.1em] text-leaf">Bongolava Maitso</span>
             </h2>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-on-dark/80">

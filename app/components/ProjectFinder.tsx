@@ -27,7 +27,7 @@ export default function ProjectFinder({ projects }: { projects: Project[] }) {
 
   return (
     <div>
-      <div className="rounded-[26px] bg-white p-5 sm:p-6">
+      <div className="rounded-[26px] border border-line bg-white p-5 sm:p-6">
         <div className="grid gap-4 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5">
             <label
@@ -98,7 +98,7 @@ export default function ProjectFinder({ projects }: { projects: Project[] }) {
                 <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-faint">
                   Projet · {project.year}
                 </p>
-                <h2 className="mt-2 font-sans text-[19px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+                <h2 className="mt-2 font-display text-[21px] font-medium leading-snug text-ink">
                   <Link href={project.href} className="hover:text-forest">
                     {project.shortTitle}
                   </Link>
@@ -125,7 +125,7 @@ export default function ProjectFinder({ projects }: { projects: Project[] }) {
         </div>
       ) : (
         <div className="mt-4 rounded-[26px] border border-dashed border-line-strong bg-white p-10 text-center">
-          <p className="font-sans text-lg font-semibold text-ink">Aucun projet trouvé</p>
+          <p className="font-display text-lg font-medium text-ink">Aucun projet trouvé</p>
           <p className="mt-1 text-sm text-body">
             Essayez un autre mot-clé ou choisissez le thème « Tous ».
           </p>

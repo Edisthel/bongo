@@ -205,11 +205,11 @@
 
   .btn-sun {
     background: var(--color-leaf);
-    color: #fff;
+    color: var(--color-canopy-2);
   }
 
   .btn-sun:hover {
-    background: var(--color-forest);
+    background: var(--color-on-dark);
   }
 
   .btn-light {

@@ -5,33 +5,9 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 bg-canopy-2 text-on-dark sm:mt-28">
+    <footer className="bg-canopy-2 text-on-dark">
       <div className="container-x">
-        <div className="grid gap-8 border-b border-white/10 py-14 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:py-20">
-          <div>
-            <p className="eyebrow eyebrow-dark">Agir avec nous</p>
-            <h2 className="display mt-4 max-w-2xl text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] text-white">
-              La forêt et ses communautés méritent notre engagement.
-            </h2>
-          </div>
-          <div className="flex flex-col gap-4 lg:items-end">
-            <p className="max-w-md text-sm leading-relaxed text-on-dark/70 lg:text-right">
-              Soutien financier, partenariat, mission de terrain ou simple
-              question : chaque geste compte pour le corridor et ses
-              communautés.
-            </p>
-            <div className="flex flex-wrap gap-2 lg:justify-end">
-              <Link href="/contact" className="btn btn-sun">
-                Devenir partenaire
-              </Link>
-              <Link href="/news" className="btn btn-outline-light">
-                Voir nos études
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid gap-10 py-12 md:grid-cols-12">
+        <div className="grid gap-10 border-t border-white/10 py-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5 text-white">
               <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden="true">

@@ -140,7 +140,7 @@ export default function Header() {
         <nav
           id="menu-mobile"
           aria-label="Navigation mobile"
-          className="fixed inset-x-3 top-[7.25rem] z-50 rounded-[18px] border border-white/10 bg-canopy/95 p-2 text-white shadow-float backdrop-blur-md lg:hidden"
+          className="fixed inset-x-3 top-[5rem] z-50 sm:top-[7.5rem] rounded-[18px] border border-white/10 bg-canopy/95 p-2 text-white shadow-float backdrop-blur-md lg:hidden"
         >
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href);
