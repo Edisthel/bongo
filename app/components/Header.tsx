@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { NAV_LINKS } from "../content";
+import { useEffect, useState } from "react";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, NAV_LINKS } from "../content";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -40,6 +40,20 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
     <header className="absolute inset-x-0 top-0 z-40">
@@ -226,31 +240,108 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav
+        <div
           id="menu-mobile"
-          aria-label="Navigation mobile"
-          className="fixed inset-x-3 top-[5rem] z-50 rounded-[18px] border border-line-dark bg-canopy-2 p-2 text-white shadow-float lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navigation"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-canopy-2 text-white lg:hidden"
         >
-          {NAV_LINKS.map((link) => {
-            const active = isActive(pathname, link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={close}
-                aria-current={active ? "page" : undefined}
-                className={`flex h-11 items-center rounded-full px-4 text-[14px] font-medium ${
-                  active ? "bg-white/15" : "hover:bg-white/10"
-                }`}
+          <div className="container-x flex h-[76px] shrink-0 items-center justify-between">
+            <Link
+              href="/"
+              onClick={close}
+              aria-label="Bongolava Maitso — accueil"
+              className="flex min-h-11 shrink-0 items-center"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <LogoMark className="size-8" />
+                <span className="font-display text-[15px] font-semibold leading-[1.02] tracking-[-0.01em] text-white">
+                  Bongolava
+                  <br />
+                  Maitso
+                </span>
+              </span>
+            </Link>
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Fermer le menu"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
               >
-                {link.label}
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <nav aria-label="Navigation mobile" className="container-x flex flex-1 flex-col pt-2">
+            <ul className="border-t border-line-dark">
+              {NAV_LINKS.map((link, i) => {
+                const active = isActive(pathname, link.href);
+                return (
+                  <li key={link.href} className="border-b border-line-dark">
+                    <Link
+                      href={link.href}
+                      onClick={close}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-between gap-4 py-4 transition-colors ${
+                        active ? "text-[#9fd8b8]" : "text-white hover:text-[#9fd8b8]"
+                      }`}
+                    >
+                      <span className="font-display text-[32px] font-medium leading-none tracking-[-0.03em]">
+                        {link.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`font-script text-[20px] leading-none ${
+                          active ? "text-[#9fd8b8]" : "text-white/40"
+                        }`}
+                      >
+                        0{i + 1}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-auto pb-8 pt-10">
+              <p className="eyebrow eyebrow-dark">Restons en lien</p>
+              <div className="mt-3 flex flex-col items-start gap-1 text-[14px] text-on-dark-muted">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="inline-flex min-h-9 items-center break-all transition-colors hover:text-white"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className="inline-flex min-h-9 items-center transition-colors hover:text-white"
+                >
+                  {CONTACT_PHONE}
+                </a>
+              </div>
+              <Link
+                href="/contact"
+                onClick={close}
+                className="btn btn-light mt-5 h-12 w-full text-[15px]"
+              >
+                Soutenir
               </Link>
-            );
-          })}
-          <Link href="/contact" onClick={close} className="btn btn-light mt-2 w-full">
-            Soutenir
-          </Link>
-        </nav>
+            </div>
+          </nav>
+        </div>
       )}
     </header>
   );

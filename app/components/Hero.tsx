@@ -156,7 +156,7 @@ export default function Hero() {
             <p className="mt-5 max-w-[400px] text-[15px] leading-[1.55] text-white/90">
               {slide.description}
             </p>
-            <Link href={slide.href} className="group/btn btn btn-light mt-8 h-11 px-5 text-sm">
+            <Link href={slide.href} className="group/btn btn btn-light mt-8 h-11 w-full px-5 text-sm sm:w-auto">
               <span>{slide.cta}</span>
               <span className="transition-transform duration-300 group-hover/btn:translate-x-1">
                 <ArrowRight />
