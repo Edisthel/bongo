@@ -3,38 +3,48 @@ import Link from "next/link";
 
 export default function Cta() {
   return (
-    <section className="container-x py-16 sm:py-20">
-      <div className="relative isolate overflow-hidden rounded-[34px] bg-canopy px-6 py-14 text-white sm:px-12 sm:py-16 md:py-20">
-        <Image
-          src="/img/fond.webp"
-          alt=""
-          aria-hidden="true"
-          fill
-          loading="lazy"
-          sizes="100vw"
-          className="-z-10 object-cover opacity-20"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canopy via-canopy/85 to-canopy/35" />
-        <p className="eyebrow eyebrow-dark">Agir avec nous</p>
-        <div className="mt-5 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="display text-[clamp(2.1rem,1.4rem+2.6vw,3.5rem)] text-white">
+    <section className="bg-white py-20 sm:py-24">
+      <div className="container-x">
+        <div className="relative isolate overflow-hidden rounded-[34px] bg-canopy px-6 py-14 text-white sm:px-14 sm:py-20">
+          <Image
+            src="/img/fond.webp"
+            alt=""
+            aria-hidden="true"
+            fill
+            loading="lazy"
+            sizes="100vw"
+            className="-z-10 object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_20_14/0.82)_0%,rgb(4_20_14/0.5)_55%,rgb(4_20_14/0.15)_100%)]"
+          />
+          <div className="max-w-[520px]">
+            <h2 className="font-display text-[38px] font-medium leading-[1.04] tracking-[-0.025em] text-white sm:text-[54px]">
               Faisons grandir{" "}
-              <span className="script text-[1.1em] text-leaf">Bongolava Maitso</span>
+              <span className="font-script text-[1.08em] font-normal tracking-[0.005em] text-[#bfe8cf]">
+                Bongolava Maitso
+              </span>
             </h2>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-on-dark/80">
+            <p className="mt-4 text-[15px] leading-relaxed text-white/90">
               Soutien financier, partenariat, mission de terrain ou simple
               question : chaque geste compte pour le corridor et ses
               communautés.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link href="/contact" className="btn btn-light">
-              Nous écrire
-            </Link>
-            <Link href="/news" className="btn btn-outline-light">
-              Voir nos études
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/contact" className="group/btn btn btn-light h-11 px-5 text-sm">
+                <span>Nous écrire</span>
+                <span className="transition-transform duration-300 group-hover/btn:translate-x-1">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </Link>
+              <Link href="/news" className="btn btn-outline-light h-11 px-5 text-sm">
+                Voir nos études
+              </Link>
+            </div>
           </div>
         </div>
       </div>

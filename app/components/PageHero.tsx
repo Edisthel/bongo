@@ -17,8 +17,8 @@ export default function PageHero({
   imageAlt = "",
 }: PageHeroProps) {
   return (
-    <section className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-canopy text-white sm:min-h-[640px]">
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+    <section className="relative isolate flex h-[max(560px,min(90svh,760px))] flex-col overflow-hidden bg-canopy text-white">
+      <div className="absolute inset-0 -z-10">
         <Image
           src={image}
           alt={imageAlt}
@@ -27,21 +27,26 @@ export default function PageHero({
           sizes="100vw"
           className="animate-ken-burns object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/60 to-scrim/25" />
       </div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_20_14/0.62)_0%,rgb(4_20_14/0.3)_42%,transparent_70%),linear-gradient(180deg,rgb(4_20_14/0.45)_0%,transparent_22%,transparent_70%,rgb(4_20_14/0.5)_100%)]"
+      />
 
       <Header />
 
-      <div className="container-x relative z-10 flex flex-1 flex-col justify-end pb-12 pt-16 sm:pb-16">
-        <p className="eyebrow eyebrow-dark">{eyebrow}</p>
-        <h1 className="display mt-4 max-w-5xl text-[clamp(2.4rem,1.4rem+4.4vw,4.75rem)] leading-[0.95] text-white">
-          {title}
-        </h1>
-        {description && (
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-on-dark/85 sm:text-base">
-            {description}
-          </p>
-        )}
+      <div className="container-x relative flex flex-1 flex-col justify-end pb-10 pt-40 sm:pb-14">
+        <div className="max-w-[760px]">
+          <p className="eyebrow eyebrow-dark">{eyebrow}</p>
+          <h1 className="mt-4 font-display text-[46px] font-medium leading-[0.98] tracking-[-0.035em] text-white sm:text-[68px] lg:text-[80px]">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-5 max-w-[520px] text-[15px] leading-[1.55] text-white/90">
+              {description}
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );

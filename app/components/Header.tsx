@@ -17,12 +17,18 @@ const UTILITY_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-function LogoMark() {
+function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden="true">
-      <circle cx="23.5" cy="8" r="3.2" fill="currentColor" opacity="0.55" />
-      <path d="M3 26 13 6l10 20z" fill="currentColor" />
-      <path d="M17 26 22.5 15 29 26z" fill="currentColor" opacity="0.72" />
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <path
+        d="M5 27V12.5C5 8 8.5 5 12 5s7 3 7 7.5V27h-4.5V13a2.5 2.5 0 0 0-5 0v14Z"
+        fill="currentColor"
+      />
+      <path
+        d="M17.5 27V16.5c0-3.6 2.6-6 5.5-6s5 2.4 5 6V27h-4V17a1.5 1.5 0 0 0-3 0v10Z"
+        fill="currentColor"
+        opacity="0.75"
+      />
     </svg>
   );
 }
@@ -34,26 +40,39 @@ export default function Header() {
   const close = () => setOpen(false);
 
   return (
-    <header className="relative z-40 w-full">
+    <header className="absolute inset-x-0 top-0 z-40">
       {/* Barre utilitaire */}
-      <div className="header-round hidden h-11 items-center text-[12px] font-medium sm:block">
-        <div className="container-x flex items-center justify-between">
-          <ul className="flex items-center gap-6">
+      <div className="header-round text-white">
+        <div className="container-x flex h-11 items-center justify-between gap-4">
+          <nav
+            aria-label="Liens utiles"
+            className="no-scrollbar -ml-1.5 flex min-w-0 items-center overflow-x-auto"
+          >
             {UTILITY_LINKS.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  className="text-on-dark/85 transition-colors hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              </li>
+              <Link
+                key={link.label}
+                href={link.href}
+                className="flex h-10 shrink-0 items-center px-1.5 text-[12px] text-white/90 transition-colors hover:text-white hover:underline sm:px-2.5 sm:text-[13px]"
+              >
+                {link.label}
+              </Link>
             ))}
-          </ul>
-          <span className="inline-flex items-center gap-1.5 text-on-dark/85">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3C9.5 5.7 8.2 8.7 8.2 12s1.3 6.3 3.8 9" />
+          </nav>
+          <span className="flex h-10 shrink-0 items-center gap-1.5 px-2 text-[13px] font-medium text-white">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
             </svg>
             FR
           </span>
@@ -61,78 +80,146 @@ export default function Header() {
       </div>
 
       {/* Navigation principale */}
-      <div className="container-x">
-        <div className="flex h-[76px] items-center justify-between gap-4">
-          <Link
-            href="/"
-            aria-label="Bongolava Maitso — accueil"
-            className="inline-flex min-h-10 items-center gap-2.5 text-white"
-          >
-            <LogoMark />
-            <span className="flex flex-col font-display text-[17px] font-semibold uppercase leading-[0.95] tracking-[0.02em]">
-              <span>Bongolava</span>
-              <span>Maitso</span>
+      <div className="container-x flex h-[76px] items-center justify-between gap-6 text-white">
+        <Link
+          href="/"
+          aria-label="Bongolava Maitso — accueil"
+          className="flex min-h-11 shrink-0 items-center"
+        >
+          <span className="inline-flex items-center gap-2.5">
+            <LogoMark className="size-8" />
+            <span className="font-display text-[15px] font-semibold leading-[1.02] tracking-[-0.01em] text-white">
+              Bongolava
+              <br />
+              Maitso
             </span>
-          </Link>
+          </span>
+        </Link>
 
-          <nav
-            aria-label="Navigation principale"
-            className="hidden items-center gap-1 lg:flex"
+        <nav aria-label="Navigation principale" className="hidden items-center lg:flex">
+          {NAV_LINKS.map((link) => {
+            const active = isActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`flex h-10 items-center rounded-full px-3 text-[14px] transition-colors ${
+                  active
+                    ? "text-white underline decoration-white/60 underline-offset-4"
+                    : "text-white/90 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link
+            href="/news"
+            aria-label="Rechercher"
+            className="header-glass hidden h-10 w-[150px] items-center gap-2 rounded-full px-4 text-[13px] text-white/90 transition-colors hover:bg-white/20 md:flex"
           >
-            {NAV_LINKS.map((link) => {
-              const active = isActive(pathname, link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`inline-flex h-10 items-center rounded-full px-3.5 text-[13.5px] font-medium text-white transition-colors hover:bg-white/15 ${
-                    active ? "bg-white/15" : ""
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Link
-              href="/news"
-              aria-label="Rechercher"
-              className="header-glass hidden h-10 items-center gap-2 rounded-full px-4 text-[13px] text-white/85 transition-colors hover:bg-white/25 md:inline-flex"
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" />
+            </svg>
+            Rechercher…
+          </Link>
+          <Link
+            href="/news"
+            aria-label="Rechercher"
+            className="grid size-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10 md:hidden"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" />
+            </svg>
+          </Link>
+          <Link
+            href="/contact"
+            className="btn btn-light h-10 px-4 text-[13px]"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" />
+              <path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" />
+              <path d="m2 15 6 6" />
+              <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" />
+            </svg>
+            <span>Soutenir</span>
+          </Link>
+          <button
+            type="button"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/35 text-white transition-colors hover:border-white hover:bg-white/10 lg:hidden"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? (
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
               </svg>
-              Rechercher…
-            </Link>
-            <Link
-              href="/contact"
-              className="btn btn-light hidden h-10 !px-5 !text-[13px] sm:inline-flex"
-            >
-              Soutenir
-            </Link>
-            <button
-              type="button"
-              className="header-glass inline-flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/25 lg:hidden"
-              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              aria-expanded={open}
-              aria-controls="menu-mobile"
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? (
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                  <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                  <path d="M4 5h16M4 12h16M4 19h16" />
-                </svg>
-              )}
-            </button>
-          </div>
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 5h16" />
+                <path d="M4 12h16" />
+                <path d="M4 19h16" />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
 
@@ -140,7 +227,7 @@ export default function Header() {
         <nav
           id="menu-mobile"
           aria-label="Navigation mobile"
-          className="fixed inset-x-3 top-[5rem] z-50 sm:top-[7.5rem] rounded-[18px] border border-white/10 bg-canopy/95 p-2 text-white shadow-float backdrop-blur-md lg:hidden"
+          className="fixed inset-x-3 top-[5rem] z-50 rounded-[18px] border border-line-dark bg-canopy-2 p-2 text-white shadow-float lg:hidden"
         >
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href);
