@@ -117,6 +117,7 @@ const jsonLd = {
   sameAs: [
     "https://www.facebook.com/profile.php?id=100087973928660",
     "https://www.linkedin.com/company/FBM",
+    "https://www.twitter.com/FBM",
   ],
 };
 

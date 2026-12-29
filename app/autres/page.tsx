@@ -82,12 +82,14 @@ export default function AutresPage() {
         image="/img/about-5.webp"
         imageAlt="Communauté locale lors d'une activité de Bongolava Maitso"
       />
-      {/* 
-      <section className="py-16 sm:py-20">
+            <section className="py-16 sm:py-20">
         <div className="container-x">
-          <p className="eyebrow eyebrow-dark">Nos activités</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
-            Des actions au service des communautés
+          <p className="eyebrow">Nos activités</p>
+          <h2 className="mt-4 max-w-3xl font-display text-[34px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[46px]">
+            <span className="font-script text-[1.06em] font-normal leading-[0.95] tracking-[0.005em] text-forest">
+              Des actions
+            </span>{" "}
+            au service des communautés
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">
             Découvrez les principales activités menées par notre fikambanana pour
@@ -97,7 +99,7 @@ export default function AutresPage() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {features.map((feature, index) => (
               <article key={feature.title} className="card card-hover reveal flex flex-col p-7">
-                <span className="font-display text-sm font-semibold text-sun">
+                <span className="font-display text-sm font-semibold text-forest">
                   0{index + 1}
                 </span>
                 <h3 className="mt-3 font-display text-xl font-semibold text-ink">
@@ -121,9 +123,12 @@ export default function AutresPage() {
 
       <section className="py-16 sm:py-20">
         <div className="container-x">
-          <p className="eyebrow eyebrow-dark">Témoignages</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
-            Paroles des communautés
+          <p className="eyebrow">Témoignages</p>
+          <h2 className="mt-4 max-w-3xl font-display text-[34px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[46px]">
+            <span className="font-script text-[1.06em] font-normal leading-[0.95] tracking-[0.005em] text-forest">
+              Paroles
+            </span>{" "}
+            des communautés
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">
             Quelques paroles fortes de celles et ceux qui ont directement vécu ou
@@ -135,7 +140,7 @@ export default function AutresPage() {
               <figure key={`${item.name}-${index}`} className="card reveal flex flex-col p-7">
                 <div className="flex gap-1" aria-label="Note : 5 étoiles sur 5">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <svg key={i} viewBox="0 0 24 24" width="15" height="15" fill="currentColor" className="text-sun" aria-hidden="true">
+                    <svg key={i} viewBox="0 0 24 24" width="15" height="15" fill="currentColor" className="text-forest" aria-hidden="true">
                       <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" />
                     </svg>
                   ))}
@@ -166,8 +171,6 @@ export default function AutresPage() {
           </div>
         </div>
       </section>
-
-      ... */}
 
       <section className="py-16 sm:py-20">
         <div className="container-x">

@@ -21,15 +21,15 @@ export default function Cta() {
           />
           <div className="max-w-[520px]">
             <h2 className="font-display text-[38px] font-medium leading-[1.04] tracking-[-0.025em] text-white sm:text-[54px]">
-              Faisons grandir{" "}
+              Ensemble, faisons grandir{" "}
               <span className="font-script text-[1.08em] font-normal tracking-[0.005em] text-[#bfe8cf]">
                 Bongolava Maitso
               </span>
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/90">
-              Soutien financier, partenariat, mission de terrain ou simple
-              question : chaque geste compte pour le corridor et ses
-              communautés.
+              Chaque action, du soutien financier à la collaboration sur le
+              terrain, est essentielle pour la gestion durable de l&apos;aire
+              protégée et le développement des communautés riveraines.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="group/btn btn btn-light h-11 px-5 text-sm">
@@ -42,7 +42,7 @@ export default function Cta() {
                 </span>
               </Link>
               <Link href="/news" className="btn btn-outline-light h-11 px-5 text-sm">
-                Voir nos études
+                Voir nos projets
               </Link>
             </div>
           </div>

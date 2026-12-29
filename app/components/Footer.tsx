@@ -3,16 +3,18 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "../content";
 
 function LogoMark() {
   return (
-    <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden="true">
-      <path
-        d="M5 27V12.5C5 8 8.5 5 12 5s7 3 7 7.5V27h-4.5V13a2.5 2.5 0 0 0-5 0v14Z"
-        fill="currentColor"
-      />
-      <path
-        d="M17.5 27V16.5c0-3.6 2.6-6 5.5-6s5 2.4 5 6V27h-4V17a1.5 1.5 0 0 0-3 0v10Z"
-        fill="currentColor"
-        opacity="0.75"
-      />
+    <svg
+      viewBox="0 0 24 24"
+      className="size-8 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
     </svg>
   );
 }
@@ -160,6 +162,17 @@ export default function Footer() {
               >
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
                   <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.2 8h4.6v12.8H.2V8Zm7.4 0h4.4v1.8h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9v6.4h-4.6v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H7.6V8Z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.twitter.com/FBM"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Bongolava Maitso sur X (Twitter)"
+                className="grid size-10 place-items-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/15"
+              >
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                  <path d="M18.9 2H22l-7.1 8.1L23.2 22h-6.6l-5.1-6.7L5.6 22H2.5l7.6-8.7L1.3 2h6.8l4.6 6.1L18.9 2Zm-1.2 18h1.7L7.4 3.8H5.6L17.7 20Z" />
                 </svg>
               </a>
             </div>

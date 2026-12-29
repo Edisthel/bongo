@@ -207,12 +207,14 @@ export default function GestionPage() {
           </div>
         </div>
       </section>
-{/*
       <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow">Équipe</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
-            Équipe de gestion du corridor
+          <h2 className="mt-4 max-w-3xl font-display text-[34px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[46px]">
+            <span className="font-script text-[1.06em] font-normal leading-[0.95] tracking-[0.005em] text-forest">
+              Équipe
+            </span>{" "}
+            de gestion du corridor
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">
             Une équipe pluridisciplinaire travaille au quotidien pour concilier
@@ -249,8 +251,11 @@ export default function GestionPage() {
       <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow">Partenaires</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
-            Nos partenaires
+          <h2 className="mt-4 max-w-3xl font-display text-[34px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[46px]">
+            <span className="font-script text-[1.06em] font-normal leading-[0.95] tracking-[0.005em] text-forest">
+              Nos
+            </span>{" "}
+            partenaires
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">
             Ces partenaires accompagnent et renforcent nos actions majeures,
@@ -271,7 +276,7 @@ export default function GestionPage() {
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                   {partner.name}
                 </h3>
-                <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-sun">
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-forest">
                   {partner.type}
                 </p>
                 <p className="mt-2.5 text-sm leading-relaxed text-body">
@@ -282,7 +287,6 @@ export default function GestionPage() {
           </div>
         </div>
       </section>
-      ... */}
 
       <Cta />
     </>
