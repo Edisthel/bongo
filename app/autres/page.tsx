@@ -165,7 +165,7 @@ export default function AutresPage() {
             <Link href="/news" className="btn btn-primary">
               Découvrir nos projets
             </Link>
-            <Link href="/contact" className="btn btn-light">
+            <Link href="/contact" className="btn btn-outline">
               Rejoindre l&apos;équipe
             </Link>
           </div>

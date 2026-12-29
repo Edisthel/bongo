@@ -17,7 +17,7 @@ export default function PageHero({
   imageAlt = "",
 }: PageHeroProps) {
   return (
-    <section className="relative isolate flex h-[max(560px,min(90svh,760px))] flex-col overflow-hidden bg-canopy text-white">
+    <section className="relative isolate flex min-h-[max(600px,min(90svh,760px))] flex-col overflow-hidden bg-canopy text-white">
       <div className="absolute inset-0 -z-10">
         <Image
           src={image}
@@ -38,7 +38,7 @@ export default function PageHero({
       <div className="container-x relative flex flex-1 flex-col justify-end pb-10 pt-40 sm:pb-14">
         <div className="max-w-[760px]">
           <p className="eyebrow eyebrow-dark">{eyebrow}</p>
-          <h1 className="mt-4 font-display text-[46px] font-medium leading-[0.98] tracking-[-0.035em] text-white sm:text-[68px] lg:text-[80px]">
+          <h1 className="mt-4 font-display text-[38px] font-medium leading-[0.98] tracking-[-0.035em] text-white sm:text-[68px] lg:text-[80px]">
             {title}
           </h1>
           {description && (

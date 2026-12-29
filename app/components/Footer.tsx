@@ -54,7 +54,7 @@ export default function Footer() {
             </span>{" "}
             en lien avec le terrain.
           </h2>
-          <div>
+          <div className="min-w-0">
             <p className="mb-4 text-[15px] text-on-dark-muted">
               Une question, un partenariat ou une mission de terrain ? Écrivez-nous,
               nous répondons avec plaisir.

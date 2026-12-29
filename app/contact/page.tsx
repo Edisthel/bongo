@@ -60,7 +60,7 @@ export default function ContactPage() {
 
       <section className="py-16 sm:py-20">
         <div className="container-x grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="eyebrow">Nous joindre</p>
             <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[40px]">
               <span className="block font-script text-[1.1em] font-normal leading-[0.92] tracking-[0.005em] text-forest">
@@ -82,7 +82,7 @@ export default function ContactPage() {
                   {info.href ? (
                     <a
                       href={info.href}
-                      className="mt-1.5 block font-display text-lg font-semibold text-ink transition-colors hover:text-forest"
+                      className="mt-1.5 block break-all font-display text-lg font-semibold text-ink transition-colors hover:text-forest"
                     >
                       {info.value}
                     </a>
@@ -120,7 +120,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <ContactForm />
           </div>
         </div>

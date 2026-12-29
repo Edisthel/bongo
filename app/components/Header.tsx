@@ -44,7 +44,7 @@ export default function Header() {
   return (
     <header className="absolute inset-x-0 top-0 z-40">
       {/* Barre utilitaire */}
-      <div className="header-round text-white">
+      <div className="header-round hidden text-white sm:block">
         <div className="container-x flex h-11 items-center justify-between gap-4">
           <nav
             aria-label="Liens utiles"
@@ -54,7 +54,7 @@ export default function Header() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="flex h-10 shrink-0 items-center px-1.5 text-[12px] text-white/90 transition-colors hover:text-white hover:underline sm:px-2.5 sm:text-[13px]"
+                className="flex h-10 shrink-0 items-center px-2 text-[12px] text-white/90 transition-colors hover:text-white hover:underline sm:px-3.5 sm:text-[13px]"
               >
                 {link.label}
               </Link>
@@ -162,7 +162,7 @@ export default function Header() {
           </Link>
           <Link
             href="/contact"
-            className="btn btn-light h-10 px-4 text-[13px]"
+            className="btn btn-light hidden h-10 px-4 text-[13px] sm:inline-flex"
           >
             <svg
               viewBox="0 0 24 24"
