@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../components/PageHero";
+import Gallery from "../components/Gallery";
 import Cta from "../components/Cta";
+import { TEAM_GALLERY } from "../content";
 
 export const metadata: Metadata = {
   title: "Autres activités & témoignages",
@@ -166,6 +168,16 @@ export default function AutresPage() {
       </section>
 
       ... */}
+
+      <section className="py-16 sm:py-20">
+        <div className="container-x">
+          <Gallery
+            title="Nos actions en images"
+            subtitle="L'équipe de Bongolava Maitso et les communautés riveraines sur le terrain."
+            items={TEAM_GALLERY}
+          />
+        </div>
+      </section>
 
       <Cta />
     </>

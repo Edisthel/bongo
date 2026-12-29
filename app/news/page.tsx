@@ -25,8 +25,11 @@ export default function NewsPage() {
       <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow">Explorer</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
-            Trouver un projet
+          <h2 className="mt-4 max-w-3xl font-display text-[34px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[46px]">
+            <span className="font-script text-[1.06em] font-normal leading-[0.95] tracking-[0.005em] text-forest">
+              Trouver
+            </span>{" "}
+            un projet
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-body">
             Filtrez par thème ou recherchez par mot-clé pour accéder aux études

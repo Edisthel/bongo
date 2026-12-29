@@ -73,34 +73,44 @@ export default function CfbPage() {
         imageAlt="Paysage forestier du corridor Bongolava"
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="bg-canopy py-16 text-on-dark sm:py-20">
         <div className="container-x">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="eyebrow eyebrow-dark">Le corridor en bref</p>
+          <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.06] tracking-[-0.025em] text-white sm:text-[44px]">
+            <span className="font-script text-[1.06em] font-normal leading-[0.95] tracking-[0.005em] text-[#9fd8b8]">
+              Un paysage
+            </span>{" "}
+            protégé
+          </h2>
+          <dl className="reveal mt-10 grid gap-x-8 gap-y-8 border-t border-line-dark pt-10 sm:grid-cols-2 lg:grid-cols-3">
             {keyFacts.map((fact) => (
-              <div key={fact.label} className="card reveal p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">
+              <div key={fact.label}>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-on-dark-muted">
                   {fact.label}
-                </p>
-                <p className="mt-2 font-display text-xl font-semibold text-ink">
+                </dt>
+                <dd className="mt-2 font-display text-[22px] font-medium leading-[1.15] tracking-[-0.01em] text-white">
                   {fact.value}
-                </p>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
       <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow">Présentation</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
-            Une biodiversité et un patrimoine à transmettre
+          <h2 className="mt-4 max-w-3xl font-display text-[34px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[46px]">
+            <span className="font-script text-[1.06em] font-normal leading-[0.95] tracking-[0.005em] text-forest">
+              Une biodiversité
+            </span>{" "}
+            et un patrimoine à transmettre
           </h2>
 
           <div className="reveal mt-10 grid gap-5 md:grid-cols-3">
             {heritage.map((item, i) => (
               <article key={item.title} className="card card-hover p-7">
-                <span className="font-display text-sm font-semibold text-sun">
+                <span className="font-display text-sm font-semibold text-forest">
                   0{i + 1}
                 </span>
                 <h3 className="mt-3 font-display text-xl font-semibold text-ink">
@@ -113,7 +123,7 @@ export default function CfbPage() {
 
           <div className="reveal mt-6 grid gap-5 md:grid-cols-3">
             {activities.map((item) => (
-              <article key={item.title} className="rounded-[26px] border border-line bg-white p-6">
+              <article key={item.title} className="card card-hover p-6">
                 <h3 className="font-display text-lg font-semibold text-ink">
                   {item.title}
                 </h3>
@@ -128,7 +138,7 @@ export default function CfbPage() {
         <div className="container-x grid gap-6 md:grid-cols-2">
           <div className="card reveal p-7 md:p-9">
             <p className="eyebrow">Cadre de travail</p>
-            <h2 className="display mt-3 text-2xl text-ink md:text-3xl">
+            <h2 className="mt-3 font-display text-[28px] font-medium leading-[1.05] tracking-[-0.025em] text-ink md:text-[34px]">
               Règles de fonctionnement
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-body">
@@ -146,7 +156,7 @@ export default function CfbPage() {
           </div>
           <div className="card reveal p-7 md:p-9">
             <p className="eyebrow">Sur le terrain</p>
-            <h2 className="display mt-3 text-2xl text-ink md:text-3xl">
+            <h2 className="mt-3 font-display text-[28px] font-medium leading-[1.05] tracking-[-0.025em] text-ink md:text-[34px]">
               Activités principales
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-body">
@@ -156,7 +166,7 @@ export default function CfbPage() {
             <ul className="mt-5 space-y-3">
               {operating.map((act) => (
                 <li key={act} className="flex gap-3 text-sm text-ink-2">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sun" aria-hidden="true" />
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-forest" aria-hidden="true" />
                   {act}
                 </li>
               ))}

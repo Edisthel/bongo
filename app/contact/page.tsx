@@ -62,8 +62,11 @@ export default function ContactPage() {
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow">Nous joindre</p>
-            <h2 className="display mt-3 text-3xl text-ink md:text-4xl">
-              Un contact direct, sur le terrain
+            <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[40px]">
+              <span className="block font-script text-[1.1em] font-normal leading-[0.92] tracking-[0.005em] text-forest">
+                Sur le terrain
+              </span>
+              Un contact direct
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-body">
               Basée à Port-Bergé, notre équipe travaille au plus près des
@@ -126,17 +129,20 @@ export default function ContactPage() {
       <section className="py-16 sm:py-20">
         <div className="container-x">
           <p className="eyebrow">Comment ça marche</p>
-          <h2 className="display mt-3 max-w-2xl text-[clamp(2.4rem,1.5rem+2.8vw,4rem)] text-ink">
-            Agir avec nous en 3 étapes
+          <h2 className="mt-4 max-w-3xl font-display text-[34px] font-medium leading-[1.06] tracking-[-0.025em] text-ink sm:text-[46px]">
+            Agir avec nous en{" "}
+            <span className="font-script text-[1.06em] font-normal leading-[0.95] tracking-[0.005em] text-forest">
+              3 étapes
+            </span>
           </h2>
 
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {steps.map((step) => (
               <li key={step.number} className="card reveal p-7">
-                <span className="font-display text-3xl font-semibold text-sun">
+                <span className="font-display text-3xl font-semibold text-forest">
                   {step.number}
                 </span>
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink">
+                <h3 className="mt-4 font-display text-[22px] font-medium leading-tight tracking-[-0.015em] text-ink">
                   {step.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-body">{step.text}</p>

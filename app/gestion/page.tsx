@@ -133,8 +133,11 @@ export default function GestionPage() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
               <p className="eyebrow">Le corridor</p>
-              <h2 className="display mt-3 text-3xl text-ink">
-                Comprendre la gestion
+              <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.05] tracking-[-0.025em] text-ink sm:text-[38px]">
+                <span className="block font-script text-[1.1em] font-normal leading-[0.92] tracking-[0.005em] text-forest">
+                  Comprendre
+                </span>
+                la gestion
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-body">
                 Un corridor forestier relie des habitats essentiels. Sa gestion
@@ -149,7 +152,7 @@ export default function GestionPage() {
                         href={`#section-${i + 1}`}
                         className="text-ink-2 transition-colors hover:text-forest"
                       >
-                        <span className="mr-2 font-display font-semibold text-sun">
+                        <span className="mr-2 font-display font-semibold text-forest">
                           0{i + 1}
                         </span>
                         {s.title}
@@ -179,10 +182,10 @@ export default function GestionPage() {
                 id={`section-${i + 1}`}
                 className="card reveal scroll-mt-24 p-7 md:p-9"
               >
-                <span className="font-display text-sm font-semibold text-sun">
+                <span className="font-display text-sm font-semibold text-forest">
                   0{i + 1}
                 </span>
-                <h2 className="mt-2 font-display text-2xl font-semibold text-ink md:text-3xl">
+                <h2 className="mt-2 font-display text-[26px] font-medium leading-[1.08] tracking-[-0.02em] text-ink md:text-[32px]">
                   {section.title}
                 </h2>
                 <div className="prose-article mt-4">

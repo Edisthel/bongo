@@ -20,7 +20,16 @@ export default function Article({
       <PageHero eyebrow={eyebrow} title={title} image={image} imageAlt={imageAlt} />
 
       <div className="container-x grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
-        <article className="prose-article lg:col-span-8">{children}</article>
+        <article className="prose-article lg:col-span-8">
+          <Link href="/news" className="link-under mb-6">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
+            Tous les projets
+          </Link>
+          {children}
+        </article>
 
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-12">
